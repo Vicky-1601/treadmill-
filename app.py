@@ -67,8 +67,8 @@ def logout():
 def save_result():
     d = request.get_json(silent=True) or {}
     athlete = str(d.get("athlete", "")).strip()[:40]
-    nums = {k: d.get(k) for k in ("seconds", "lean", "arm", "foot", "cadence")}
-    limits = {"seconds": 3600, "lean": 100, "arm": 100, "foot": 100, "cadence": 300}
+    nums = {k: d.get(k) for k in ("seconds", "lean", "arm", "foot", "cadence", "distance", "incline")}
+    limits = {"seconds": 3600, "lean": 100, "arm": 100, "foot": 100, "cadence": 300, "distance": 100000, "incline": 15}
     ok = athlete and d.get("status") in ("completed", "stopped") and all(
         (v is None and k != "seconds") or (isinstance(v, (int, float)) and 0 <= v <= limits[k])
         for k, v in nums.items())
@@ -83,6 +83,12 @@ def save_result():
 def results():
     rows = db().results.find({"user": session["user"]}, {"_id": 0, "user": 0}).sort("created_at", 1)
     return jsonify([{**r, "created_at": r["created_at"].isoformat()} for r in rows])
+
+@app.delete("/api/results")
+@login_required
+def clear_results():
+    db().results.delete_many({"user": session["user"]})
+    return jsonify(ok=True)
 
 if __name__ == "__main__":
     app.run(debug=os.getenv("FLASK_DEBUG") == "1")

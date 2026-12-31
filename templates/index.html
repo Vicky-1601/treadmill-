@@ -5,28 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Treadmill Test Pro</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#0f1318;color:#fff;font:15px/1.5 system-ui,sans-serif;padding:16px 14px 90px}
-main{max-width:640px;margin:auto;display:grid;gap:14px}
-h1{margin:0;font-size:1.5rem}
-.card{background:#171d25;border:1px solid #2a3340;border-radius:16px;padding:16px}
-input,button{font:inherit;min-height:44px;border-radius:12px;border:1px solid #2a3340;background:#10151b;color:#fff;padding:0 12px}
-button{cursor:pointer;font-weight:700}button:disabled{opacity:.45}
-.go{background:#f5a623;color:#10151b}
-.row{display:flex;flex-wrap:wrap;gap:8px}.row>*{flex:1}
-#stage{position:relative;background:#050a18;border:3px solid #f5a623;border-radius:18px;overflow:hidden;aspect-ratio:4/3}
-video,#overlay{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;color:#9aa5b4}
-.stats b{display:block;font-size:1.4rem;color:#f5a623}
-table{width:100%;border-collapse:collapse;font-size:.85rem}td,th{padding:8px 4px;border-bottom:1px solid #2a3340;text-align:left}
-nav{position:fixed;inset:auto 0 0;display:flex;background:#171d25;padding:8px}
-nav button{flex:1;border:0;background:none;color:#9aa5b4}nav [aria-current]{color:#f5a623}
-section{display:none;gap:14px}section.on{display:grid}
+:root{--bg:#0f1318;--card:#171d25;--in:#10151b;--line:#2a3340;--text:#fff;--muted:#9aa5b4;--acc:#f5a623}
+body[data-theme=ocean]{--bg:#061523;--card:#0b2338;--in:#082033;--line:#1d4561;--acc:#22d3ee}
+body[data-theme=white]{--bg:#f1f5f9;--card:#fff;--in:#f8fafc;--line:#dbe2ea;--text:#0f172a;--muted:#475569;--acc:#f59e0b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;padding:16px 14px 100px}
+main{max-width:800px;margin:auto;display:grid;gap:20px}h1{margin:0;font-size:1.9rem}small,label{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+input,select,button{font:inherit;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--in);color:var(--text);padding:0 14px;width:100%}
+button{cursor:pointer;font-weight:700;border-radius:999px;width:auto}button:disabled{opacity:.45}
+.go,.on-preset,.chip.hot{background:var(--acc);color:#10151b}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;margin:10px 6px 0 0;color:var(--acc);font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:10px}.row>*{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+label{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+#stage{position:relative;background:#050a18;border:3px solid var(--acc);border-radius:18px;overflow:hidden;aspect-ratio:4/3}
+video,#overlay{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.mirror video,.mirror #overlay{transform:scaleX(-1)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;color:var(--muted)}
+.stats b{display:block;font-size:1.4rem;color:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:.85rem}td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left}
+nav{position:fixed;left:0;right:0;bottom:0;max-width:830px;margin:auto;display:flex;background:var(--card);border-top:1px solid var(--line);padding:8px}
+nav button{flex:1;border:0;background:none;color:var(--muted)}nav [aria-current]{color:var(--acc)}
+section{display:none;gap:20px}section.on{display:grid}
 </style>
 </head>
 <body>
 <main>
-<header class="card"><h1>⚡ Treadmill Test Pro</h1>600 m run with AI form checks</header>
+<header class="card"><h1>⚡ Treadmill Test Pro</h1><small>Run strong, check every stride!</small><div><span class="chip" id="streak">🔥 0-day streak</span><span class="chip" id="total">🏃 0 m total</span><span class="chip hot" id="pill">Ready</span></div></header>
 
 <section id="home" class="on">
   <div class="card">
@@ -39,44 +46,57 @@ section{display:none;gap:14px}section.on{display:grid}
     <div id="authError" role="alert"></div>
   </div>
   <div class="card"><input id="athlete" placeholder="Athlete name" aria-label="Athlete name" maxlength="40" style="width:100%;box-sizing:border-box"></div>
+  <div class="card"><label>Distance</label><div class="row"><button type="button" data-m="400">🌱 400 m</button><button type="button" data-m="600" class="on-preset">⚡ 600 m</button><button type="button" data-m="1000">🚀 1 km</button><button type="button" data-m="1600">🔥 1.6 km</button></div><div class="grid"><label>Target distance (m)<input id="target" type="number" value="600" min="100" max="10000" step="50"></label><label>Incline (%)<input id="incline" type="number" value="1" min="0" max="15" step="0.5"></label><label>Walk-in (min)<input id="walk" type="number" value="2" min="0" max="10" step="0.5"></label><label>Belt speed (km/h)<input id="speed" type="number" value="6" min="1" max="20" step="0.5"></label><label>Form strictness<select id="strict"><option value="standard">Standard</option><option value="relaxed">Relaxed</option><option value="strict">Strict</option></select></label><label>Rest timer<select id="rest"><option value="60">60 seconds</option><option value="120">120 seconds</option><option value="180">180 seconds</option></select></label><label>Sound FX (beeps)<select id="sound"><option value="on">On</option><option value="off">Off</option></select></label><label>Target alarm<select id="alarm"><option value="on">On</option><option value="off">Off</option></select></label><label>Voice cues<select id="voice"><option value="on">On</option><option value="off">Off</option></select></label><label>Color vibe<select id="theme"><option value="dark">Dark Orange</option><option value="ocean">Ocean</option><option value="white">Clean White</option></select></label></div></div>
   <button class="go" data-go="camera">Open camera</button>
 </section>
 
 <section id="camera">
+  <div class="row"><button id="flip">⇄ Flip</button><button id="zen">⛶ Full screen</button><button id="slow">− Speed</button><button id="fast">+ Speed</button></div>
   <div id="stage"><video id="video" playsinline muted></video><canvas id="overlay" width="640" height="480"></canvas></div>
   <div class="card" id="msg" aria-live="polite">Place the phone side-on so the runner is in view, head to feet.</div>
   <div class="card stats">
+    <div>Distance (est.)<b id="dist">0 m</b></div><div>Speed<b id="spd">6 km/h</b></div><div>Pace /km<b id="pace">10:00</b></div>
     <div>Time<b id="time">0:00</b></div><div>Lean<b id="lean">–</b></div><div>Elbow<b id="arm">–</b></div>
     <div>Cadence<b id="cad">–</b></div><div>Good lean<b id="leanPct">–</b></div><div>Foot under knee<b id="footPct">–</b></div>
   </div>
-  <div class="row"><button class="go" id="start">▶ Start run</button><button class="go" id="done" disabled>🏁 0.60 km reached</button><button id="stop" disabled>⏹ Stop</button></div>
+  <div class="row"><button class="go" id="start">▶ Start run</button><button class="go" id="done" disabled>🏁 Distance reached</button><button id="stop" disabled>⏹ Stop</button></div>
+  <div class="row"><button id="demo">✨ Demo mode</button><button id="test">🔔 Test alarm</button></div>
   <label class="card">Or analyse a recorded run <input type="file" id="file" accept="video/*"></label>
 </section>
 
 <section id="results">
+  <div class="card stats"><div>Best time<b id="best">–</b></div><div>Average<b id="avg">–</b></div><div>Sessions<b id="count">0</b></div></div>
   <div class="card"><div id="note"></div><canvas id="chart"></canvas></div>
-  <div class="card" style="overflow-x:auto"><table><thead><tr><th>Athlete</th><th>Time</th><th>Lean</th><th>Arm</th><th>Foot</th><th>Result</th></tr></thead><tbody id="rows"></tbody></table></div>
-  <button id="export">📥 Export CSV</button>
+  <div class="card" style="overflow-x:auto"><table><thead><tr><th>Athlete</th><th>Distance</th><th>Time</th><th>Lean</th><th>Arm</th><th>Foot</th><th>Result</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <button id="export">📥 Export CSV</button><button id="clear">🗑 Clear history</button>
 </section>
 
 <section id="help"><div class="card"><h2>How to do the test</h2><ol>
 <li>Set 1% incline. Clip on the safety key, with the Safety Officer alongside.</li>
 <li>Walk in for 2 minutes. Only the evaluator changes speed, on the child’s signal.</li>
-<li>Press Start run when the running distance begins.</li>
-<li>Press 0.60 km reached when the treadmill shows it. Press Stop if the child wants to stop or looks unwell.</li></ol></div></section>
+<li>Press Start run: the walk-in counts down, then timing begins.</li>
+<li>Press Distance reached when the treadmill shows the target. Press Stop if the child wants to stop or looks unwell.</li></ol></div></section>
 </main>
-<nav><button data-go="home" aria-current="page">Home</button><button data-go="camera">Camera</button><button data-go="results">Results</button><button data-go="help">Help</button></nav>
+<nav><button data-go="home" aria-current="page">🏠 Home</button><button data-go="camera">📷 Camera</button><button data-go="results">📈 Results</button><button data-go="help">❔ Help</button></nav>
 
 <script type="module">
 import { FilesetResolver, PoseLandmarker } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.18";
 const $ = id => document.getElementById(id), video = $("video"), canvas = $("overlay"), ctx = canvas.getContext("2d");
-const LEAN = [3, 15], ELBOW = [60, 120], OVERSTRIDE = 0.25;   // starting thresholds: tune on real runs
-let model, stream, raf, run, rows = [], chart, upload = null;
+const OVERSTRIDE = 0.25;   // starting thresholds: tune on real runs
+let LEAN, ELBOW, restId, model, stream, raf, run, rows = [], chart, upload = null;
 
 const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 const pct = (a, b) => b ? Math.round(a / b * 100) : null;
 const show = v => v == null ? "–" : v + "%";
-const elapsed = () => upload ? video.currentTime : (performance.now() - run.t0) / 1000;
+const elapsed = () => run.upload ? video.currentTime : (performance.now() - run.t0) / 1000 - run.walk;
+const speed = () => Math.max(1, Math.min(20, +$("speed").value || 6));
+function beep() { if ($("sound").value === "off") return; const a = new AudioContext(), o = a.createOscillator(); o.connect(a.destination); o.onended = () => a.close(); o.start(); o.stop(a.currentTime + 0.2); }
+function say(t) { if ($("voice").value === "on" && window.speechSynthesis) { speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance(t)); } }
+function alarm() { if ($("alarm").value === "on") for (let i = 0; i < 4; i++) setTimeout(beep, i * 350); }
+function demoPoints(t) {
+  const q = t * 8.8, x = 320 + 60 * Math.sin(q), y = 400 - 50 * Math.max(0, Math.cos(q)), e = 320 + 15 * Math.sin(q);
+  return [[335,160],[e,215],[e+45,205],[320,250],[(320+x)/2+15,325],[x,y],[x-10,y+8],[x+25,y+10]].map(([x,y]) => ({ x, y, v: 1 }));
+}
 
 async function api(url, method = "GET", body) {
   const r = await fetch(url, { method, headers: { "Content-Type": "application/json" }, body: body && JSON.stringify(body) });
@@ -138,42 +158,59 @@ function draw(p, ok) {
 }
 
 function loop() {
-  if (video.readyState >= 2 && video.currentTime !== run.frameTime) {
+  const t = elapsed();
+  if (run.walk && t >= 0 && !run.going) { beep(); say("Start running"); }
+  run.going = t >= 0;
+  const step = Math.max(0, t - Math.max(0, run.last ?? 0)); run.last = t; run.dist += speed() / 3.6 * step;
+  $("dist").textContent = `${Math.round(run.dist)} m`; $("pill").textContent = t < 0 ? "Walk-in" : run.demo ? "Demo" : "Running";
+  if (!run.hit && run.dist >= +$("target").value) { run.hit = true; alarm(); say("Estimated distance reached. Check the treadmill."); }
+  if (run.demo) { canvas.width = 640; canvas.height = 480; const p = demoPoints(t + 600); if (t >= 0) draw(p, analyse(p, t)); }
+  else if (video.readyState >= 2 && video.currentTime !== run.frameTime) {
     run.frameTime = video.currentTime;
     if (canvas.width !== video.videoWidth) { canvas.width = video.videoWidth; canvas.height = video.videoHeight; $("stage").style.aspectRatio = `${canvas.width}/${canvas.height}`; }
     const lm = model.detectForVideo(video, performance.now()).landmarks[0];
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     const p = lm && pick(lm);
-    if (p && p.every(q => q.v > 0.4)) draw(p, analyse(p, elapsed()));
+    if (p && p.every(q => q.v > 0.4)) { if (t >= 0) { const ok = analyse(p, t); draw(p, ok); if (!ok && t - (run.said ?? -9) > 8) { run.said = t; say($("msg").textContent); } } else draw(p, true); }
     else $("msg").textContent = "Show the whole side of the runner, head to feet";
   }
-  $("time").textContent = fmt(elapsed());
+  $("time").textContent = t < 0 ? "-" + fmt(-t) : fmt(t);
   raf = requestAnimationFrame(loop);
 }
 
-const buttons = on => { $("start").disabled = on; $("done").disabled = $("stop").disabled = !on; };
+const buttons = on => { $("start").disabled = $("demo").disabled = on; $("done").disabled = $("stop").disabled = !on; };
 
-async function start() {
-  if (!$("athlete").value.trim()) { go("home"); $("athlete").focus(); return; }
+async function start(demo) {
+  if (!demo && !$("athlete").value.trim()) { go("home"); $("athlete").focus(); return; }
   buttons(true); $("done").disabled = $("stop").disabled = true; $("msg").textContent = "Loading…";
+  clearInterval(restId);
+  const R = { standard: [3,15,60,120], relaxed: [0,20,50,130], strict: [5,12,70,110] }[$("strict").value];
+  LEAN = R.slice(0, 2); ELBOW = R.slice(2);
   try {
-    if (!model) {
+    if (!demo && !model) {
       const files = await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.18/wasm");
       model = await PoseLandmarker.createFromOptions(files, { baseOptions: { modelAssetPath: "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task" }, runningMode: "VIDEO", numPoses: 1 });
     }
-    if (upload) { video.srcObject = null; video.src = upload; }
+    if (demo) ctx.clearRect(0, 0, canvas.width, canvas.height);
+    else if (upload) { video.srcObject = null; video.src = upload; }
     else { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } }); video.srcObject = stream; }
-    await video.play();
+    if (!demo) await video.play();
   } catch { buttons(false); $("msg").textContent = "Could not start the camera or video."; return; }
-  run = { t0: performance.now(), frames: 0, lean: 0, arm: 0, under: 0, strikes: [], lastStrike: -1, athlete: $("athlete").value.trim() };
+  run = { demo, upload: !demo && !!upload, walk: demo || upload ? 0 : +$("walk").value * 60, dist: 0, target: +$("target").value, incline: +$("incline").value, t0: performance.now(), frames: 0, lean: 0, arm: 0, under: 0, strikes: [], lastStrike: -1, athlete: $("athlete").value.trim() };
   buttons(true); loop();
 }
 
 async function finish(status) {
   if (!run) return;
-  const row = { athlete: run.athlete, status, seconds: Math.round(elapsed()), lean: pct(run.lean, run.frames), arm: pct(run.arm, run.frames), foot: pct(run.under, run.strikes.length), cadence: run.cadence ?? null };
+  const r = run, early = elapsed() < 0;
+  const row = { athlete: run.athlete, status, distance: Math.round(status === "completed" ? run.target : run.dist), incline: run.incline, seconds: Math.round(elapsed()), lean: pct(run.lean, run.frames), arm: pct(run.arm, run.frames), foot: pct(run.under, run.strikes.length), cadence: run.cadence ?? null };
   run = null; cancelAnimationFrame(raf); video.pause(); stream?.getTracks().forEach(t => t.stop()); stream = null; buttons(false);
-  try { await api("/api/results", "POST", row); $("msg").textContent = `Saved: ${fmt(row.seconds)}`; }
+  $("pill").textContent = "Ready";
+  if (r.demo || early) { $("msg").textContent = "Nothing saved."; return; }
+  let left = +$("rest").value;
+  if (status === "completed") alarm();
+  restId = setInterval(() => { $("pill").textContent = --left > 0 ? `Rest ${fmt(left)}` : "Ready"; if (left <= 0) { clearInterval(restId); beep(); } }, 1000);
+  try { await api("/api/results", "POST", row); history(); $("msg").textContent = `Saved: ${fmt(row.seconds)}`; }
   catch (err) { $("msg").textContent = `Time ${fmt(row.seconds)}. Not saved: ${err.message}`; }
 }
 
@@ -183,21 +220,41 @@ async function history() {
   const last = rows.slice(-20).reverse();
   $("rows").replaceChildren(...last.map(r => {
     const tr = document.createElement("tr");
-    for (const v of [r.athlete, fmt(r.seconds), show(r.lean), show(r.arm), show(r.foot), r.status]) tr.insertCell().textContent = v;
+    for (const v of [r.athlete, `${r.distance} m`, fmt(r.seconds), show(r.lean), show(r.arm), show(r.foot), r.status]) tr.insertCell().textContent = v;
     return tr;
   }));
+  const days = new Set(rows.map(r => new Date(r.created_at).toDateString())), d = new Date(); let n = 0;
+  while (days.has(d.toDateString())) { n++; d.setDate(d.getDate() - 1); }
+  $("streak").textContent = `🔥 ${n}-day streak`;
+  $("total").textContent = `🏃 ${rows.reduce((a, r) => a + (r.distance || 0), 0)} m total`;
+  const times = rows.filter(r => r.status === "completed" && r.distance === +$("target").value).map(r => r.seconds);
+  $("best").textContent = times.length ? fmt(Math.min(...times)) : "–";
+  $("avg").textContent = times.length ? fmt(times.reduce((a, b) => a + b) / times.length) : "–";
+  $("count").textContent = rows.length;
   chart?.destroy();
-  const done = rows.filter(r => r.status === "completed").slice(-20);
-  if (window.Chart) chart = new Chart($("chart"), { type: "line", data: { labels: done.map(r => r.athlete), datasets: [{ label: "600 m time (s)", data: done.map(r => r.seconds), borderColor: "#f5a623" }] } });
+  const done = rows.filter(r => r.status === "completed" && r.distance === +$("target").value).slice(-20);
+  if (window.Chart) chart = new Chart($("chart"), { type: "line", data: { labels: done.map(r => r.athlete), datasets: [{ label: `${$("target").value} m time (s)`, data: done.map(r => r.seconds), borderColor: "#f5a623" }] } });
 }
 
-$("start").onclick = start;
+$("start").onclick = () => start(false);
+$("demo").onclick = () => start(true);
+$("test").onclick = alarm;
+const showSpeed = () => { $("spd").textContent = `${speed()} km/h`; $("pace").textContent = fmt(3600 / speed()); };
+$("speed").oninput = showSpeed;
+for (const [id, d] of [["slow", -0.5], ["fast", 0.5]]) $(id).onclick = () => { $("speed").value = Math.max(1, Math.min(20, speed() + d)); showSpeed(); };
+$("flip").onclick = () => $("stage").classList.toggle("mirror");
+$("zen").onclick = () => $("stage").requestFullscreen?.();
+$("theme").onchange = e => document.body.dataset.theme = e.target.value;
+const mark = () => document.querySelectorAll("[data-m]").forEach(b => b.classList.toggle("on-preset", b.dataset.m === $("target").value));
+$("target").oninput = mark;
+document.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { $("target").value = b.dataset.m; mark(); });
+$("clear").onclick = async () => { if (!confirm("Delete all your runs?")) return; try { await api("/api/results", "DELETE"); } catch (err) { $("note").textContent = err.message; return; } history(); };
 $("done").onclick = () => finish("completed");
 $("stop").onclick = () => finish("stopped");
 video.onended = () => finish("stopped");
 $("file").onchange = e => { const f = e.target.files[0]; upload = f ? URL.createObjectURL(f) : null; $("msg").textContent = f ? "Video ready. Press Start run." : "Using the camera."; };
 $("export").onclick = () => {
-  const keys = ["created_at", "athlete", "seconds", "lean", "arm", "foot", "cadence", "status"];
+  const keys = ["created_at", "athlete", "distance", "incline", "seconds", "lean", "arm", "foot", "cadence", "status"];
   const cell = v => `"${String(v ?? "").replace(/^[=+\-@]/, "'$&").replaceAll('"', '""')}"`;
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([[keys.join(","), ...rows.map(r => keys.map(k => cell(r[k])).join(","))].join("\n")], { type: "text/csv" }));
@@ -209,7 +266,7 @@ $("auth").onsubmit = async e => {
   catch (err) { $("authError").textContent = err.message; }
 };
 $("logout").onclick = async () => { await api("/api/logout", "POST", {}); location.reload(); };
-api("/api/me").then(({ user }) => { if (user) { $("userName").textContent = user; $("userBox").hidden = false; $("auth").hidden = true; } }).catch(() => {});
+api("/api/me").then(({ user }) => { if (user) { $("userName").textContent = user; $("userBox").hidden = false; $("auth").hidden = true; history(); } }).catch(() => {});
 </script>
 </body>
 </html>
