@@ -2,271 +2,1533 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Treadmill Test Pro</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Treadmill Test Verification Pro</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0f1318;--card:#171d25;--in:#10151b;--line:#2a3340;--text:#fff;--muted:#9aa5b4;--acc:#f5a623}
-body[data-theme=ocean]{--bg:#061523;--card:#0b2338;--in:#082033;--line:#1d4561;--acc:#22d3ee}
-body[data-theme=white]{--bg:#f1f5f9;--card:#fff;--in:#f8fafc;--line:#dbe2ea;--text:#0f172a;--muted:#475569;--acc:#f59e0b}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;padding:16px 14px 100px}
-main{max-width:800px;margin:auto;display:grid;gap:20px}h1{margin:0;font-size:1.9rem}small,label{color:var(--muted)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
-input,select,button{font:inherit;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--in);color:var(--text);padding:0 14px;width:100%}
-button{cursor:pointer;font-weight:700;border-radius:999px;width:auto}button:disabled{opacity:.45}
-.go,.on-preset,.chip.hot{background:var(--acc);color:#10151b}
-.chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;margin:10px 6px 0 0;color:var(--acc);font-weight:700}
-.row{display:flex;flex-wrap:wrap;gap:10px}.row>*{flex:1}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-label{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
-#stage{position:relative;background:#050a18;border:3px solid var(--acc);border-radius:18px;overflow:hidden;aspect-ratio:4/3}
-video,#overlay{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.mirror video,.mirror #overlay{transform:scaleX(-1)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;color:var(--muted)}
-.stats b{display:block;font-size:1.4rem;color:var(--acc)}
-table{width:100%;border-collapse:collapse;font-size:.85rem}td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left}
-nav{position:fixed;left:0;right:0;bottom:0;max-width:830px;margin:auto;display:flex;background:var(--card);border-top:1px solid var(--line);padding:8px}
-nav button{flex:1;border:0;background:none;color:var(--muted)}nav [aria-current]{color:var(--acc)}
-section{display:none;gap:20px}section.on{display:grid}
+  :root {
+    --bg-a: #f8fafc;
+    --bg-b: #f1f5f9;
+    --bg-c: #e2e8f0;
+    --glow-1: rgba(16, 185, 129, 0.12);
+    --glow-2: rgba(14, 165, 233, 0.12);
+    --glow-3: rgba(245, 158, 11, 0.10);
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --surface-3: #f1f5f9;
+    --border: #e2e8f0;
+    --border-bright: rgba(14, 165, 233, 0.55);
+    --text: #0f172a;
+    --muted: #64748b;
+    --good: #10b981;
+    --warn: #f59e0b;
+    --fail: #f43f5e;
+    --accent: #0ea5e9;
+    --accent-2: #6366f1;
+    --accent-3: #14b8a6;
+    --grad-primary: linear-gradient(135deg, #10b981 0%, #0ea5e9 55%, #6366f1 100%);
+    --shadow-card: 0 10px 28px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+    --radius: 18px;
+    --radius-sm: 12px;
+  }
+
+  body[data-theme="aurora"] {
+    --bg-a: #061320;
+    --bg-b: #0a1f33;
+    --bg-c: #0f2942;
+    --glow-1: rgba(16, 185, 129, 0.22);
+    --glow-2: rgba(34, 211, 238, 0.18);
+    --glow-3: rgba(99, 102, 241, 0.16);
+    --surface: rgba(15, 29, 52, 0.88);
+    --surface-2: rgba(22, 41, 72, 0.82);
+    --surface-3: rgba(30, 54, 92, 0.78);
+    --border: rgba(148, 163, 184, 0.22);
+    --border-bright: rgba(45, 212, 191, 0.55);
+    --text: #f8fafc;
+    --muted: #cbd5e1;
+    --accent: #22d3ee;
+    --accent-2: #818cf8;
+    --accent-3: #2dd4bf;
+    --grad-primary: linear-gradient(135deg, #2ee6a6 0%, #22d3ee 55%, #818cf8 100%);
+    --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  body[data-theme="sunrise"] {
+    --bg-a: #1a1024;
+    --bg-b: #2a1530;
+    --bg-c: #1f1733;
+    --glow-1: rgba(251, 146, 60, 0.24);
+    --glow-2: rgba(244, 114, 182, 0.20);
+    --glow-3: rgba(250, 204, 21, 0.16);
+    --surface: rgba(32, 20, 44, 0.86);
+    --surface-2: rgba(45, 28, 60, 0.82);
+    --surface-3: rgba(58, 36, 76, 0.76);
+    --border: rgba(251, 146, 60, 0.24);
+    --border-bright: rgba(251, 146, 60, 0.55);
+    --text: #f8fafc;
+    --muted: #e2d9f3;
+    --accent: #fb923c;
+    --accent-2: #f472b6;
+    --accent-3: #facc15;
+    --grad-primary: linear-gradient(135deg, #facc15 0%, #fb923c 50%, #f472b6 100%);
+    --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  body[data-theme="ocean"] {
+    --bg-a: #051424;
+    --bg-b: #08233b;
+    --bg-c: #0b2f4d;
+    --glow-1: rgba(56, 189, 248, 0.24);
+    --glow-2: rgba(14, 165, 233, 0.20);
+    --glow-3: rgba(52, 211, 153, 0.14);
+    --surface: rgba(11, 31, 56, 0.88);
+    --surface-2: rgba(17, 44, 78, 0.84);
+    --surface-3: rgba(24, 58, 99, 0.80);
+    --border: rgba(56, 189, 248, 0.22);
+    --border-bright: rgba(56, 189, 248, 0.55);
+    --text: #f8fafc;
+    --muted: #cbd5e1;
+    --accent: #38bdf8;
+    --accent-2: #60a5fa;
+    --accent-3: #34d399;
+    --grad-primary: linear-gradient(135deg, #34d399 0%, #38bdf8 55%, #3b82f6 100%);
+    --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(circle at 10% 8%, var(--glow-1), transparent 38%),
+      radial-gradient(circle at 90% 10%, var(--glow-2), transparent 40%),
+      radial-gradient(circle at 50% 95%, var(--glow-3), transparent 45%),
+      linear-gradient(160deg, var(--bg-a) 0%, var(--bg-b) 50%, var(--bg-c) 100%);
+    color: var(--text);
+    font: 15px/1.48 "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    padding: 16px 14px calc(32px + env(safe-area-inset-bottom));
+    min-height: 100vh;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+
+  #confettiCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  main { max-width: 1040px; margin: 0 auto; display: grid; gap: 16px; position: relative; z-index: 1; }
+
+  /* Header */
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 2px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-dot-wrap {
+    width: 44px; height: 44px; border-radius: 14px;
+    background: var(--grad-primary);
+    display: grid; place-items: center;
+    font-size: 1.35rem;
+    box-shadow: 0 8px 22px rgba(16, 185, 129, 0.28);
+    flex-shrink: 0;
+  }
+  .brand-text h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    background: var(--grad-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .tagline {
+    margin: 1px 0 0;
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .header-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .badge-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 999px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    cursor: default;
+  }
+  .badge-chip.btn-chip { cursor: pointer; transition: transform 0.15s ease, border-color 0.2s ease; }
+  .badge-chip.btn-chip:hover { transform: translateY(-1px); border-color: var(--accent); }
+  .badge-chip.streak { border-color: rgba(245, 158, 11, 0.45); background: #fffbeb; color: #b45309; }
+  .badge-chip.total { border-color: rgba(14, 165, 233, 0.40); background: #f0f9ff; color: #0369a1; }
+  body[data-theme="aurora"] .badge-chip.streak,
+  body[data-theme="sunrise"] .badge-chip.streak,
+  body[data-theme="ocean"] .badge-chip.streak { background: var(--surface); color: #fde68a; }
+  body[data-theme="aurora"] .badge-chip.total,
+  body[data-theme="sunrise"] .badge-chip.total,
+  body[data-theme="ocean"] .badge-chip.total { background: var(--surface); color: #bae6fd; }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #ffffff;
+    background: var(--grad-primary);
+    padding: 6px 13px;
+    border-radius: 999px;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.28);
+  }
+  .pill-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #ffffff;
+    animation: pulse 1.6s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.9; }
+    50% { transform: scale(1.35); opacity: 0.35; }
+  }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Alarm Banner */
+  .alarm-banner {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #fff1f2;
+    border: 1px solid var(--fail);
+    border-radius: 14px;
+    padding: 12px 16px;
+    font-weight: 700;
+    color: #be123c;
+    animation: glowAlert 1s infinite alternate;
+  }
+  .alarm-banner.active { display: flex; }
+  @keyframes glowAlert {
+    from { box-shadow: 0 0 0 rgba(244, 63, 94, 0.2); }
+    to { box-shadow: 0 0 22px rgba(244, 63, 94, 0.45); }
+  }
+
+  /* Stage */
+  #stage {
+    position: relative;
+    width: 100%;
+    max-height: 66vh;
+    aspect-ratio: 16 / 9;
+    margin: 0 auto;
+    background: radial-gradient(circle at center, #0e1a36 0%, #050a18 100%);
+    border: 3px solid var(--border-bright);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.22);
+  }
+  #stage:fullscreen { max-height: 100vh; border-radius: 0; border-width: 0; }
+  #stage.status-good { border-color: var(--good); box-shadow: 0 12px 34px rgba(16, 185, 129, 0.28); }
+  #stage.status-warn { border-color: var(--warn); box-shadow: 0 12px 34px rgba(245, 158, 11, 0.28); }
+  #stage.status-fail { border-color: var(--fail); box-shadow: 0 12px 34px rgba(244, 63, 94, 0.28); }
+
+  #stageWrap { position: absolute; inset: 0; transform-origin: center center; transition: transform 0.25s ease; }
+  #stage video, #stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+
+  .stage-progress-track {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.14);
+    z-index: 7;
+  }
+  .stage-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--grad-primary);
+    transition: width 0.15s linear;
+    box-shadow: 0 0 12px rgba(16, 185, 129, 0.85);
+  }
+
+  .stage-controls {
+    position: absolute;
+    top: 14px; left: 12px; right: 12px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    z-index: 6; pointer-events: none;
+  }
+  .stage-controls-group { display: flex; flex-wrap: wrap; gap: 6px; pointer-events: auto; }
+  .icon-btn, .stage-select {
+    min-height: 36px; padding: 0 11px; border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(9, 17, 36, 0.74);
+    backdrop-filter: blur(8px);
+    color: #f8fafc;
+    font: 600 0.78rem "Plus Jakarta Sans", system-ui, sans-serif;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .icon-btn:hover, .stage-select:hover { background: rgba(30, 50, 96, 0.92); border-color: var(--accent); }
+  .icon-btn.active { background: rgba(16, 185, 129, 0.25); border-color: var(--good); color: #a7f3d0; }
+
+  .stage-hud {
+    position: absolute;
+    bottom: 12px; left: 12px; right: 12px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    z-index: 6; pointer-events: none;
+  }
+  .hud-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .hud-chip {
+    background: rgba(9, 17, 36, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(8px);
+    color: #f8fafc;
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Live Feedback Banner */
+  .coach-card {
+    display: grid;
+    gap: 5px;
+    text-align: center;
+    padding: 14px 18px;
+    border-left: 5px solid var(--good);
+  }
+  #msg { font-weight: 800; font-size: 1.08rem; letter-spacing: -0.01em; }
+  #tipText { font-size: 0.84rem; color: var(--muted); font-weight: 500; }
+
+  /* Protocol Presets */
+  .presets-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .presets-label {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-right: 4px;
+  }
+  .preset-btn {
+    min-height: 36px;
+    padding: 0 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font: 700 0.79rem "Plus Jakarta Sans", system-ui, sans-serif;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .preset-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .preset-btn.active {
+    background: var(--grad-primary);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.28);
+  }
+
+  /* Settings Grid */
+  .settings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  @media (min-width: 720px) { .settings-grid { grid-template-columns: repeat(4, 1fr); } }
+  .field label {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .field input, .field select {
+    width: 100%;
+    min-height: 42px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 0 11px;
+    font: 600 0.89rem "Plus Jakarta Sans", system-ui, sans-serif;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .field input:focus, .field select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.18);
+  }
+
+  /* Stats Dashboard */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 14px;
+  }
+  @media (min-width: 760px) { .stats { grid-template-columns: repeat(6, 1fr); } }
+  @media (max-width: 500px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+  .stat {
+    position: relative;
+    overflow: hidden;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .stat::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent);
+  }
+  .stat.s-time::before { background: var(--good); }
+  .stat.s-pct::before { background: var(--accent-3); }
+  .stat.s-viol::before { background: var(--warn); }
+  .stat.s-best::before { background: var(--accent); }
+  .stat.s-cad::before { background: var(--accent-2); }
+  .stat.s-count::before { background: var(--fail); }
+  .stat span {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .stat b {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+  }
+  #time { color: var(--good); }
+  #goalPct { color: var(--accent-3); }
+  #violations { color: var(--warn); }
+  #best { color: var(--accent); }
+  #avgCadence { color: var(--accent-2); }
+  #sessionCount { color: var(--fail); }
+
+  /* Buttons */
+  .buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  @media (min-width: 680px) { .buttons { grid-template-columns: repeat(3, 1fr); } }
+  button.action {
+    min-height: 50px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    font: 700 0.93rem "Plus Jakarta Sans", system-ui, sans-serif;
+    background: var(--surface-2);
+    color: var(--text);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+  button.action:hover:not(:disabled) { transform: translateY(-2px); background: var(--surface-3); box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08); }
+  button.action:active:not(:disabled) { transform: translateY(0); }
+  button.go {
+    background: var(--grad-primary);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 8px 22px rgba(16, 185, 129, 0.28);
+  }
+  button.go:hover:not(:disabled) { background: var(--grad-primary); box-shadow: 0 10px 26px rgba(16, 185, 129, 0.36); }
+  button.stop { background: #fff1f2; border-color: rgba(244, 63, 94, 0.4); color: #be123c; }
+  button.demo-btn { background: #eef2ff; border-color: rgba(99, 102, 241, 0.35); color: #4338ca; }
+  button.danger { color: #be123c; }
+  button:disabled { opacity: 0.45; cursor: not-allowed; transform: none !important; }
+  body[data-theme="aurora"] button.stop,
+  body[data-theme="sunrise"] button.stop,
+  body[data-theme="ocean"] button.stop { background: rgba(244, 63, 94, 0.18); color: #fecdd3; }
+  body[data-theme="aurora"] button.demo-btn,
+  body[data-theme="sunrise"] button.demo-btn,
+  body[data-theme="ocean"] button.demo-btn { background: rgba(99, 102, 241, 0.2); color: #ddd6fe; }
+  body[data-theme="aurora"] button.danger,
+  body[data-theme="sunrise"] button.danger,
+  body[data-theme="ocean"] button.danger { color: #fda4af; }
+
+  /* Legend & Live Metrics */
+  .legend-card { display: grid; gap: 10px; font-size: 0.87rem; }
+  .legend-row { display: flex; flex-wrap: wrap; gap: 10px 18px; color: var(--muted); font-weight: 600; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+  .metrics-bar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    padding-top: 10px; border-top: 1px solid var(--border);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+  #rest {
+    color: #ffffff;
+    background: var(--grad-primary);
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    display: none;
+  }
+  #rest.active { display: inline-block; }
+
+  /* History & Chart */
+  .history-header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px;
+  }
+  .history-header h2 { margin: 0; font-size: 1.08rem; font-weight: 800; }
+  .history-sub { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+  #note { font-size: 0.78rem; color: #b45309; margin: 0 0 10px; }
+  .chart-wrap { position: relative; height: 240px; width: 100%; margin-bottom: 14px; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.87rem; }
+  th {
+    color: var(--muted); font-weight: 700; font-size: 0.72rem;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    padding: 9px 8px; border-bottom: 1px solid var(--border);
+  }
+  td { padding: 10px 8px; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; font-weight: 500; }
+  tr:last-child td { border-bottom: 0; }
+  tr:hover td { background: var(--surface-2); }
+  .badge-best, .badge-ver {
+    display: inline-block; padding: 2px 8px; border-radius: 999px;
+    font-size: 0.68rem; font-weight: 800; letter-spacing: 0.03em;
+  }
+  .badge-best { margin-left: 6px; background: #e0f2fe; color: #0369a1; border: 1px solid rgba(14, 165, 233, 0.35); }
+  .badge-ver.verified { background: #ecfdf5; color: #047857; border: 1px solid rgba(16, 185, 129, 0.35); }
+  .badge-ver.warn { background: #fffbeb; color: #b45309; border: 1px solid rgba(245, 158, 11, 0.35); }
+  .badge-ver.manual { background: #eef2ff; color: #4338ca; border: 1px solid rgba(99, 102, 241, 0.35); }
+  .empty { text-align: center; color: var(--muted); padding: 22px 8px; font-weight: 600; }
+
+  body[data-theme="amber"]{--bg-a:#0f1419;--bg-b:#0f1419;--bg-c:#0f1419;--glow-1:transparent;--glow-2:transparent;--glow-3:transparent;--surface:#171d25;--surface-2:#10151b;--surface-3:#1d242d;--border:#2a333f;--border-bright:#f5a623;--text:#fff;--muted:#9aa6b6;--accent:#f5a623;--accent-2:#f5a623;--accent-3:#f5a623;--grad-primary:linear-gradient(135deg,#f5a623,#f5a623);--shadow-card:none}
+  body{padding:16px 16px calc(96px + env(safe-area-inset-bottom));font-family:Inter,system-ui,sans-serif}
+  main{max-width:640px}
+  header{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px}
+  .eyebrow{color:var(--accent);font-size:.72rem;font-weight:800;letter-spacing:.06em}
+  body[data-theme="amber"] .brand-text h1{background:none;-webkit-text-fill-color:#fff;color:#fff;font-size:1.4rem}
+  body[data-theme="amber"] .brand-dot-wrap{background:#2b2618;border:1px solid #6b5420;box-shadow:none}
+  body[data-theme="amber"] :is(.action.go,.open-cam){background:#f5a623;color:#10151b;box-shadow:none;border-color:#f5a623}
+  .open-cam{width:100%;min-height:60px;border:0;border-radius:14px;background:var(--accent);color:#10151b;font:800 1rem inherit;font-family:inherit;cursor:pointer}
+  .hidden-tab{display:none!important}
+  .tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(674px,100%);display:grid;grid-template-columns:repeat(4,1fr);background:#10151b;border-top:1px solid #2a333f;padding-bottom:env(safe-area-inset-bottom);z-index:50}
+  .tabbar button{background:none;border:0;color:#9aa6b6;font:700 .8rem Inter,system-ui,sans-serif;padding:10px 0;min-height:64px;cursor:pointer}
+  .tabbar button span{display:block;font-size:1.25rem}
+  .tabbar button[aria-current="page"]{color:#f5a623}
 </style>
 </head>
-<body>
+<body data-theme="amber">
+<canvas id="confettiCanvas" aria-hidden="true"></canvas>
 <main>
-<header class="card"><h1>⚡ Treadmill Test Pro</h1><small>Run strong, check every stride!</small><div><span class="chip" id="streak">🔥 0-day streak</span><span class="chip" id="total">🏃 0 m total</span><span class="chip hot" id="pill">Ready</span></div></header>
+  <!-- Header -->
+  <header>
+    <div class="brand">
+      <div class="brand-dot-wrap" aria-hidden="true">⚡</div>
+      <div class="brand-text">
+        <div class="eyebrow">AI GAIT VERIFICATION</div>
+        <h1>Treadmill Test Pro</h1>
+        <p class="tagline">AI Gait &amp; Pace Verification — Stay Strong, Move Smooth!</p>
+      </div>
+    </div>
+    <div class="header-badges">
+      <span class="badge-chip streak" id="streakBadge">🔥 0-day streak</span>
+      <span class="badge-chip total" id="totalBadge">📏 0.00 km total</span>
+      <button type="button" class="badge-chip btn-chip" id="zenBtn" title="Fullscreen Mode">⛶ Zen</button>
+      <span class="pill" id="modePill"><i class="pill-dot"></i><span>Ready</span></span>
+    </div>
+  </header>
 
-<section id="home" class="on">
-  <div class="card">
-    <div id="userBox" hidden>Logged in as <b id="userName"></b> <button id="logout">Log out</button></div>
-    <form id="auth" class="row">
-      <input name="username" placeholder="Username" aria-label="Username" required>
-      <input name="password" type="password" placeholder="Password (8+ characters)" aria-label="Password" required>
-      <button value="login">Log in</button><button value="register">Create account</button>
+  <div class="card" data-tab="setup">
+    <div id="userBox" hidden>Logged in as <b id="userName"></b> <button type="button" id="logout" class="preset-btn">Log out</button></div>
+    <form id="auth" class="settings-grid">
+      <div class="field"><input name="username" placeholder="Username" aria-label="Username" required></div>
+      <div class="field"><input name="password" type="password" placeholder="Password (8+ characters)" aria-label="Password" required></div>
+      <button class="action" value="login">Log in</button><button class="action" value="register">Create account</button>
     </form>
     <div id="authError" role="alert"></div>
   </div>
-  <div class="card"><input id="athlete" placeholder="Athlete name" aria-label="Athlete name" maxlength="40" style="width:100%;box-sizing:border-box"></div>
-  <div class="card"><label>Distance</label><div class="row"><button type="button" data-m="400">🌱 400 m</button><button type="button" data-m="600" class="on-preset">⚡ 600 m</button><button type="button" data-m="1000">🚀 1 km</button><button type="button" data-m="1600">🔥 1.6 km</button></div><div class="grid"><label>Target distance (m)<input id="target" type="number" value="600" min="100" max="10000" step="50"></label><label>Incline (%)<input id="incline" type="number" value="1" min="0" max="15" step="0.5"></label><label>Walk-in (min)<input id="walk" type="number" value="2" min="0" max="10" step="0.5"></label><label>Belt speed (km/h)<input id="speed" type="number" value="6" min="1" max="20" step="0.5"></label><label>Form strictness<select id="strict"><option value="standard">Standard</option><option value="relaxed">Relaxed</option><option value="strict">Strict</option></select></label><label>Rest timer<select id="rest"><option value="60">60 seconds</option><option value="120">120 seconds</option><option value="180">180 seconds</option></select></label><label>Sound FX (beeps)<select id="sound"><option value="on">On</option><option value="off">Off</option></select></label><label>Target alarm<select id="alarm"><option value="on">On</option><option value="off">Off</option></select></label><label>Voice cues<select id="voice"><option value="on">On</option><option value="off">Off</option></select></label><label>Color vibe<select id="theme"><option value="dark">Dark Orange</option><option value="ocean">Ocean</option><option value="white">Clean White</option></select></label></div></div>
-  <button class="go" data-go="camera">Open camera</button>
-</section>
 
-<section id="camera">
-  <div class="row"><button id="flip">⇄ Flip</button><button id="zen">⛶ Full screen</button><button id="slow">− Speed</button><button id="fast">+ Speed</button></div>
-  <div id="stage"><video id="video" playsinline muted></video><canvas id="overlay" width="640" height="480"></canvas></div>
-  <div class="card" id="msg" aria-live="polite">Place the phone side-on so the runner is in view, head to feet.</div>
-  <div class="card stats">
-    <div>Distance (est.)<b id="dist">0 m</b></div><div>Speed<b id="spd">6 km/h</b></div><div>Pace /km<b id="pace">10:00</b></div>
-    <div>Time<b id="time">0:00</b></div><div>Lean<b id="lean">–</b></div><div>Elbow<b id="arm">–</b></div>
-    <div>Cadence<b id="cad">–</b></div><div>Good lean<b id="leanPct">–</b></div><div>Foot under knee<b id="footPct">–</b></div>
+  <!-- Target Complete Alarm Banner -->
+  <div id="alarmBanner" class="alarm-banner" role="alert">
+    <span>🎉 Treadmill verification target reached! Amazing effort!</span>
+    <button id="stopAlarm" class="action stop" style="min-height:38px;padding:0 14px">Stop alarm</button>
   </div>
-  <div class="row"><button class="go" id="start">▶ Start run</button><button class="go" id="done" disabled>🏁 Distance reached</button><button id="stop" disabled>⏹ Stop</button></div>
-  <div class="row"><button id="demo">✨ Demo mode</button><button id="test">🔔 Test alarm</button></div>
-  <label class="card">Or analyse a recorded run <input type="file" id="file" accept="video/*"></label>
-</section>
 
-<section id="results">
-  <div class="card stats"><div>Best time<b id="best">–</b></div><div>Average<b id="avg">–</b></div><div>Sessions<b id="count">0</b></div></div>
-  <div class="card"><div id="note"></div><canvas id="chart"></canvas></div>
-  <div class="card" style="overflow-x:auto"><table><thead><tr><th>Athlete</th><th>Distance</th><th>Time</th><th>Lean</th><th>Arm</th><th>Foot</th><th>Result</th></tr></thead><tbody id="rows"></tbody></table></div>
-  <button id="export">📥 Export CSV</button><button id="clear">🗑 Clear history</button>
-</section>
+  <!-- Camera / Verification Stage -->
+  <div id="stage">
+    <div class="stage-progress-track"><div class="stage-progress-fill" id="progressFill"></div></div>
+    <div id="stageWrap">
+      <video id="video" autoplay playsinline muted></video>
+      <canvas id="overlay" width="960" height="540"></canvas>
+    </div>
 
-<section id="help"><div class="card"><h2>How to do the test</h2><ol>
-<li>Set 1% incline. Clip on the safety key, with the Safety Officer alongside.</li>
-<li>Walk in for 2 minutes. Only the evaluator changes speed, on the child’s signal.</li>
-<li>Press Start run: the walk-in counts down, then timing begins.</li>
-<li>Press Distance reached when the treadmill shows the target. Press Stop if the child wants to stop or looks unwell.</li></ol></div></section>
+    <div class="stage-controls">
+      <div class="stage-controls-group">
+        <select id="camSelect" class="stage-select" aria-label="Select camera">
+          <option value="">Default camera</option>
+        </select>
+        <button id="gridBtn" class="icon-btn" type="button">⊞ Grid</button>
+      </div>
+      <div class="stage-controls-group">
+        <button id="flipBtn" class="icon-btn" type="button">⇄ Flip</button>
+        <button id="rotateBtn" class="icon-btn" type="button">↻ 0°</button>
+      </div>
+    </div>
+
+    <div class="stage-hud">
+      <div class="hud-group">
+        <span class="hud-chip" id="hudCadence">Cadence: – SPM</span>
+        <span class="hud-chip" id="hudSpeed">Speed: – km/h</span>
+        <span class="hud-chip" id="hudAngle">Lean: –°</span>
+      </div>
+      <span class="hud-chip" id="hudStatus">Status: Ready</span>
+    </div>
+  </div>
+
+  <!-- Live Feedback & Coaching Banner -->
+  <div class="card coach-card" id="coachCard" aria-live="polite">
+    <div id="msg">Position your camera side-on to the treadmill, head to shoes in view. Ready to verify!</div>
+    <div id="tipText">💡 Tip: Keep your chest tall, relax your shoulders, and land lightly under your hips.</div>
+  </div>
+
+  <!-- Protocol & Settings Panel -->
+  <div class="card">
+    <div class="presets-row">
+      <span class="presets-label">Test Protocol</span>
+      <button type="button" class="preset-btn" data-preset="walk" data-name="Walk Test" data-target="180" data-speed="5.0" data-viol="3">🚶 Walk Test (3 min)</button>
+      <button type="button" class="preset-btn active" data-preset="run" data-name="Standard Run" data-target="300" data-speed="9.5" data-viol="3">🏃 Standard Run (5 min)</button>
+      <button type="button" class="preset-btn" data-preset="vo2" data-name="VO2 Verification" data-target="600" data-speed="11.5" data-viol="4">⚡ VO2 Verification (10 min)</button>
+      <button type="button" class="preset-btn" data-preset="hiit" data-name="HIIT Check" data-target="240" data-speed="13.0" data-viol="3">🔥 HIIT Check (4 min)</button>
+      <button type="button" class="preset-btn" data-preset="custom" data-name="Custom">🎛 Custom</button>
+    </div>
+
+    <div class="settings-grid">
+      <div class="field">
+        <label for="targetInput">Target Duration (sec)</label>
+        <input id="targetInput" type="number" min="15" max="3600" value="300">
+      </div>
+      <div class="field">
+        <label for="speedInput">Target Speed (km/h)</label>
+        <input id="speedInput" type="number" min="1" max="25" step="0.5" value="9.5">
+      </div>
+      <div class="field">
+        <label for="maxViolInput">Allowed Violations</label>
+        <input id="maxViolInput" type="number" min="1" max="15" value="3">
+      </div>
+      <div class="field">
+        <label for="strictnessSelect">Form Strictness</label>
+        <select id="strictnessSelect">
+          <option value="relaxed">Relaxed</option>
+          <option value="standard" selected>Standard</option>
+          <option value="strict">Strict</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="restDurationSelect">Rest Timer</label>
+        <select id="restDurationSelect">
+          <option value="60">60 seconds</option>
+          <option value="120" selected>120 seconds</option>
+          <option value="180">180 seconds</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="soundFxToggle">Sound FX &amp; Alarm</label>
+        <select id="soundFxToggle">
+          <option value="on" selected>On</option>
+          <option value="off">Off</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="voiceSelect">Voice Cues</label>
+        <select id="voiceSelect">
+          <option value="on" selected>On</option>
+          <option value="off">Off</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="themeSelect">Color Vibe</label>
+        <select id="themeSelect">
+          <option value="amber" selected>🟧 Amber Dark</option>
+          <option value="white">🤍 Clean White</option>
+          <option value="aurora">✨ Positive Aurora</option>
+          <option value="sunrise">🌅 Sunrise Energy</option>
+          <option value="ocean">🌊 Ocean Focus</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6 Metric Cards -->
+  <div class="card" data-tab="camera"><div class="presets-label">Body measurements</div><div class="stats" style="padding:12px 0 0"><div class="stat"><span>Left elbow</span><b id="mEl">–</b></div><div class="stat"><span>Right elbow</span><b id="mEr">–</b></div><div class="stat"><span>Left arm swing</span><b id="mAl">–</b></div><div class="stat"><span>Right arm swing</span><b id="mAr">–</b></div><div class="stat"><span>Shoulder tilt</span><b id="mSh">–</b></div><div class="stat"><span>Head tilt</span><b id="mHead">–</b></div><div class="stat"><span>Left knee</span><b id="mKl">–</b></div><div class="stat"><span>Right knee</span><b id="mKr">–</b></div><div class="stat"><span>Cadence</span><b id="mCad">–</b></div><div class="stat"><span>Left fingers open</span><b id="mFl">–</b></div><div class="stat"><span>Right fingers open</span><b id="mFr">–</b></div></div></div>
+  <div class="card stats">
+    <div class="stat s-time"><span>Elapsed Time</span><b id="time">0:00</b></div>
+    <div class="stat s-pct"><span>Goal Progress</span><b id="goalPct">0%</b></div>
+    <div class="stat s-viol"><span>Violations</span><b id="violations">0/3</b></div>
+    <div class="stat s-best"><span>Personal Best</span><b id="best">0:00</b></div>
+    <div class="stat s-cad"><span>Avg Cadence</span><b id="avgCadence">0</b></div>
+    <div class="stat s-count"><span>Sessions</span><b id="sessionCount">0</b></div>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="buttons">
+    <button id="start" class="action go">▶ Start Verification</button>
+    <button id="stop" class="action stop" disabled>⏹ Stop &amp; Save</button>
+    <button id="demo" class="action demo-btn">✨ Demo Mode</button>
+    <button id="testAlarm" class="action">🔔 Test Alarm</button>
+    <button id="export" class="action">📥 Export CSV</button>
+    <button id="clear" class="action danger">🗑 Clear History</button>
+  </div>
+
+  <!-- Legend & Live Metrics -->
+  <div class="card legend-card">
+    <div class="legend-row">
+      <span><i class="dot" style="background:var(--good)"></i>Verified Form</span>
+      <span><i class="dot" style="background:var(--warn)"></i>Adjust Posture / Cadence</span>
+      <span><i class="dot" style="background:var(--fail)"></i>Not Detected / Off Belt</span>
+    </div>
+    <div class="metrics-bar">
+      <span id="metrics">Body lean: – · Cadence: – SPM · Stride symmetry: – · Status: Waiting</span>
+      <span id="rest"></span>
+    </div>
+  </div>
+
+  <!-- Progress History & Chart.js Analytics -->
+  <div class="card">
+    <div class="history-header">
+      <h2>Verification History &amp; Analytics</h2>
+      <span class="history-sub" id="historySummary">Your latest 20 sessions</span>
+    </div>
+    <div id="note"></div>
+    <div class="chart-wrap"><canvas id="chart"></canvas></div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Date</th><th>Protocol</th><th>Duration</th><th>Avg Speed</th><th>Violations</th><th>Verification</th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </div>
 </main>
-<nav><button data-go="home" aria-current="page">🏠 Home</button><button data-go="camera">📷 Camera</button><button data-go="results">📈 Results</button><button data-go="help">❔ Help</button></nav>
+<nav class="tabbar" aria-label="Sections">
+  <button type="button" data-go="setup"><span aria-hidden="true">🏠</span>Home</button>
+  <button type="button" data-go="camera"><span aria-hidden="true">📷</span>Camera</button>
+  <button type="button" data-go="results"><span aria-hidden="true">📈</span>Results</button>
+  <button type="button" data-go="help"><span aria-hidden="true">❔</span>Help</button>
+</nav>
+<script>
+(() => {
+  const q = s => document.querySelector(s), tag = (el, t) => el.dataset.tab = t;
+  const setup = q('#targetInput').closest('.card'), legend = q('.legend-card'), history = q('#rows').closest('.card');
+  tag(setup, 'setup');
+  const open = document.createElement('button');
+  open.type = 'button'; open.className = 'open-cam'; open.textContent = 'OPEN CAMERA →'; tag(open, 'setup');
+  setup.after(open);
+  [q('#stage'), q('#coachCard'), q('.stats'), q('.buttons')].forEach(el => tag(el, 'camera'));
+  const tools = document.createElement('div');
+  tools.className = 'buttons'; tag(tools, 'results'); tools.append(q('#export'), q('#clear'));
+  tag(history, 'results'); history.after(tools);
+  tag(legend, 'help');
+  const help = document.createElement('div');
+  help.className = 'card'; tag(help, 'help');
+  help.innerHTML = '<h2>How to test</h2><ol><li>Choose a protocol on Home.</li><li>Place the phone side-on to the treadmill, head to shoes in view.</li><li>Open Camera and tap Start Verification.</li><li>Check Results for your history.</li></ol>';
+  legend.before(help);
+  const show = name => {
+    document.querySelectorAll('[data-tab]').forEach(el => el.classList.toggle('hidden-tab', el.dataset.tab !== name));
+    document.querySelectorAll('[data-go]').forEach(b => b.toggleAttribute('aria-current', false));
+    q(`[data-go="${name}"]`).setAttribute('aria-current', 'page');
+    scrollTo(0, 0);
+  };
+  document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => show(b.dataset.go));
+  open.onclick = () => show('camera');
+  show('setup');
+})();
+</script>
+
 
 <script type="module">
-import { FilesetResolver, PoseLandmarker } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.18";
-const $ = id => document.getElementById(id), video = $("video"), canvas = $("overlay"), ctx = canvas.getContext("2d");
-const OVERSTRIDE = 0.25;   // starting thresholds: tune on real runs
-let LEAN, ELBOW, restId, model, stream, raf, run, rows = [], chart, upload = null;
+import { FilesetResolver, PoseLandmarker, HandLandmarker } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.18";
 
-const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
-const pct = (a, b) => b ? Math.round(a / b * 100) : null;
-const show = v => v == null ? "–" : v + "%";
-const elapsed = () => run.upload ? video.currentTime : (performance.now() - run.t0) / 1000 - run.walk;
-const speed = () => Math.max(1, Math.min(20, +$("speed").value || 6));
-function beep() { if ($("sound").value === "off") return; const a = new AudioContext(), o = a.createOscillator(); o.connect(a.destination); o.onended = () => a.close(); o.start(); o.stop(a.currentTime + 0.2); }
-function say(t) { if ($("voice").value === "on" && window.speechSynthesis) { speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance(t)); } }
-function alarm() { if ($("alarm").value === "on") for (let i = 0; i < 4; i++) setTimeout(beep, i * 350); }
-function demoPoints(t) {
-  const q = t * 8.8, x = 320 + 60 * Math.sin(q), y = 400 - 50 * Math.max(0, Math.cos(q)), e = 320 + 15 * Math.sin(q);
-  return [[335,160],[e,215],[e+45,205],[320,250],[(320+x)/2+15,325],[x,y],[x-10,y+8],[x+25,y+10]].map(([x,y]) => ({ x, y, v: 1 }));
+const $ = id => document.getElementById(id);
+const video = $("video"), canvas = $("overlay"), ctx = canvas.getContext("2d");
+const confettiCanvas = $("confettiCanvas"), cctx = confettiCanvas.getContext("2d");
+const COLORS = { good: "#10b981", warn: "#f59e0b", fail: "#f43f5e" };
+
+const STRICTNESS = {
+  relaxed:  { minLean: 1, maxLean: 16, minSym: 82 },
+  standard: { minLean: 3, maxLean: 12, minSym: 88 },
+  strict:   { minLean: 4, maxLean: 9,  minSym: 93 }
+};
+
+const TIPS = [
+  "💡 Tip: Keep your chest tall, relax your shoulders, and land lightly under your hips.",
+  "💡 Tip: Aim for a smooth, rhythmic arm swing close to your ribs to save energy.",
+  "💡 Tip: Breathe steadily—try a 3-step inhale and 2-step exhale for steady endurance.",
+  "💡 Tip: Looking forward rather than down at the belt helps keep your spine aligned.",
+  "💡 Tip: Every verified stride builds consistency and aerobic confidence!"
+];
+
+let model, stream, raf, restId, lock, chart, session, audioCtx, alarmInterval;
+let facing = "environment", rotation = 0, deviceId = "", demo = false, showGrid = false;
+let last = 0, clock = 0, said = "", saidAt = 0, lastRows = [], tipIdx = 0;
+let currentProtocol = "Standard Run";
+
+const fmtMMSS = s => {
+  const sec = Math.max(0, Math.floor(s));
+  return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
+};
+
+const getTarget = () => Math.max(15, Math.min(3600, Number($("targetInput").value) || 300));
+const getTargetSpeed = () => Math.max(1, Math.min(25, Number($("speedInput").value) || 9.5));
+const getMaxViol = () => Math.max(1, Math.min(15, Number($("maxViolInput").value) || 3));
+const getRestDuration = () => Number($("restDurationSelect").value) || 120;
+const setPill = txt => { const sp = $("modePill").querySelector("span"); if (sp) sp.textContent = txt; };
+
+setInterval(() => {
+  tipIdx = (tipIdx + 1) % TIPS.length;
+  $("tipText").textContent = TIPS[tipIdx];
+}, 9000);
+
+function applyTransform() {
+  const mirror = facing === "user" ? "scaleX(-1) " : "";
+  $("stageWrap").style.transform = `${mirror}rotate(${rotation}deg)`;
+  $("rotateBtn").textContent = `↻ ${rotation}°`;
 }
 
-async function api(url, method = "GET", body) {
-  const r = await fetch(url, { method, headers: { "Content-Type": "application/json" }, body: body && JSON.stringify(body) });
-  const d = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(d.error || "Server error");
-  return d;
+function updateGoalDisplay() {
+  const target = getTarget();
+  const elapsed = session ? session.elapsed : 0;
+  const pct = Math.min(100, Math.round((elapsed / target) * 100));
+  $("goalPct").textContent = `${pct}%`;
+  $("progressFill").style.width = `${pct}%`;
+  $("violations").textContent = `${session ? session.violations : 0}/${getMaxViol()}`;
+  $("time").textContent = fmtMMSS(elapsed);
 }
 
-function go(tab) {
-  document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === tab));
-  document.querySelectorAll("nav button").forEach(b => b.dataset.go === tab ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
-  if (tab === "results") history();
+function beep(freq = 880, dur = 0.14, force = false) {
+  if (!force && $("soundFxToggle").value !== "on") return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.type = "sine"; osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + dur);
+  } catch {}
 }
-document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
 
-// Landmarks: nose, then left/right shoulder, elbow, wrist, hip, knee, ankle, heel, toe
-const SIDES = [[11,13,15,23,25,27,29,31], [12,14,16,24,26,28,30,32]];
-function pick(lm) {
-  const score = s => s.reduce((t, i) => t + lm[i].visibility, 0);
-  run.side ??= score(SIDES[0]) >= score(SIDES[1]) ? 0 : 1;
-  return SIDES[run.side].map(i => ({ x: lm[i].x * canvas.width, y: lm[i].y * canvas.height, v: lm[i].visibility }));
+function startAlarm() {
+  if ($("soundFxToggle").value !== "on") return;
+  stopAlarm();
+  $("alarmBanner").classList.add("active");
+  const ring = () => { beep(1040, 0.2, true); setTimeout(() => beep(780, 0.2, true), 230); };
+  ring();
+  alarmInterval = setInterval(ring, 900);
 }
 
-function analyse(p, t) {
-  const [s, e, w, h, k, a, heel, toe] = p;
-  const dir = Math.sign(toe.x - heel.x) || 1;
-  const lean = Math.atan2(dir * (s.x - h.x), h.y - s.y) * 180 / Math.PI;
-  const u = [s.x - e.x, s.y - e.y], v = [w.x - e.x, w.y - e.y];
-  const elbow = Math.acos(Math.max(-1, Math.min(1, (u[0]*v[0] + u[1]*v[1]) / (Math.hypot(...u) * Math.hypot(...v) || 1)))) * 180 / Math.PI;
-  const leanOk = lean >= LEAN[0] && lean <= LEAN[1], armOk = elbow >= ELBOW[0] && elbow <= ELBOW[1];
-  run.frames++; run.lean += leanOk; run.arm += armOk;
+function stopAlarm() {
+  clearInterval(alarmInterval);
+  alarmInterval = null;
+  $("alarmBanner").classList.remove("active");
+}
 
-  // Foot strike: the ankle stops moving down while near the lowest point seen
-  const shin = Math.hypot(k.x - a.x, k.y - a.y);
-  run.floor = Math.max(a.y, (run.floor ?? a.y) - 0.5);
-  const falling = run.y != null && a.y > run.y + 1;
-  if (run.falling && !falling && run.floor - a.y < 0.2 * shin && t - run.lastStrike > 0.4) {
-    run.lastStrike = t; run.strikes.push(t);
-    run.under += dir * (a.x - k.x) <= OVERSTRIDE * shin;
+function launchConfetti() {
+  confettiCanvas.width = window.innerWidth;
+  confettiCanvas.height = window.innerHeight;
+  const palette = ["#10b981", "#0ea5e9", "#f59e0b", "#f43f5e", "#6366f1", "#14b8a6"];
+  const pieces = Array.from({ length: 120 }, () => ({
+    x: Math.random() * confettiCanvas.width,
+    y: -20 - Math.random() * 140,
+    w: 6 + Math.random() * 7,
+    h: 5 + Math.random() * 6,
+    vx: (Math.random() - 0.5) * 4.5,
+    vy: 2.8 + Math.random() * 4.5,
+    rot: Math.random() * Math.PI * 2,
+    vrot: (Math.random() - 0.5) * 0.22,
+    color: palette[Math.floor(Math.random() * palette.length)]
+  }));
+  let frames = 0;
+  function tick() {
+    frames++;
+    cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+    for (const p of pieces) {
+      p.x += p.vx; p.y += p.vy; p.rot += p.vrot;
+      cctx.save(); cctx.translate(p.x, p.y); cctx.rotate(p.rot);
+      cctx.fillStyle = p.color; cctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      cctx.restore();
+    }
+    if (frames < 180) requestAnimationFrame(tick);
+    else cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
   }
-  run.falling = falling; run.y = a.y;
-
-  const recent = run.strikes.filter(x => t - x < 10);
-  run.cadence = recent.length > 2 ? Math.round(120 * (recent.length - 1) / (recent.at(-1) - recent[0])) : run.cadence;
-  $("lean").textContent = `${Math.round(lean)}°`; $("arm").textContent = `${Math.round(elbow)}°`;
-  $("cad").textContent = run.cadence ?? "–";
-  $("leanPct").textContent = show(pct(run.lean, run.frames));
-  $("footPct").textContent = show(pct(run.under, run.strikes.length));
-  $("msg").textContent = !leanOk ? (lean < LEAN[0] ? "Lean forward slightly" : "Stand a little taller") : !armOk ? "Keep elbows bent and drive the arms" : "Good form";
-  return leanOk && armOk;
+  tick();
 }
 
-function draw(p, ok) {
-  const [s, e, w, h, k, a, heel, toe] = p;
-  ctx.lineWidth = 4; ctx.strokeStyle = "#fff";
-  for (const [m, n] of [[s,e],[e,w],[s,h],[h,k],[k,a],[a,heel],[heel,toe],[a,toe]]) { ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(n.x, n.y); ctx.stroke(); }
-  ctx.fillStyle = ok ? "#f26a21" : "#fb7185";
-  for (const q of p) { ctx.beginPath(); ctx.arc(q.x, q.y, 7, 0, 7); ctx.fill(); }
+function say(text) {
+  if ($("voiceSelect").value !== "on" || !window.speechSynthesis || (text === said && Date.now() - saidAt < 5000)) return;
+  said = text; saidAt = Date.now();
+  speechSynthesis.cancel();
+  speechSynthesis.speak(new SpeechSynthesisUtterance(text));
 }
 
-function loop() {
-  const t = elapsed();
-  if (run.walk && t >= 0 && !run.going) { beep(); say("Start running"); }
-  run.going = t >= 0;
-  const step = Math.max(0, t - Math.max(0, run.last ?? 0)); run.last = t; run.dist += speed() / 3.6 * step;
-  $("dist").textContent = `${Math.round(run.dist)} m`; $("pill").textContent = t < 0 ? "Walk-in" : run.demo ? "Demo" : "Running";
-  if (!run.hit && run.dist >= +$("target").value) { run.hit = true; alarm(); say("Estimated distance reached. Check the treadmill."); }
-  if (run.demo) { canvas.width = 640; canvas.height = 480; const p = demoPoints(t + 600); if (t >= 0) draw(p, analyse(p, t)); }
-  else if (video.readyState >= 2 && video.currentTime !== run.frameTime) {
-    run.frameTime = video.currentTime;
-    if (canvas.width !== video.videoWidth) { canvas.width = video.videoWidth; canvas.height = video.videoHeight; $("stage").style.aspectRatio = `${canvas.width}/${canvas.height}`; }
-    const lm = model.detectForVideo(video, performance.now()).landmarks[0];
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    const p = lm && pick(lm);
-    if (p && p.every(q => q.v > 0.4)) { if (t >= 0) { const ok = analyse(p, t); draw(p, ok); if (!ok && t - (run.said ?? -9) > 8) { run.said = t; say($("msg").textContent); } } else draw(p, true); }
-    else $("msg").textContent = "Show the whole side of the runner, head to feet";
+function setFeedback(text, kind) {
+  const color = COLORS[kind] || COLORS.good;
+  $("msg").textContent = text;
+  $("msg").style.color = color;
+  $("coachCard").style.borderLeftColor = color;
+  const stage = $("stage");
+  stage.classList.remove("status-good", "status-warn", "status-fail");
+  stage.classList.add(`status-${kind}`);
+}
+
+// ---- Storage (localStorage + optional /api/treadmill backend) ----
+const read = k => { try { return localStorage.getItem(k); } catch { return null; } };
+const write = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+let clientId = read("treadmill_client");
+if (!clientId) write("treadmill_client", clientId = crypto.randomUUID());
+const localRows = () => JSON.parse(read("treadmill_attempts") || "[]");
+
+async function api(method = "GET", body) {
+  const r = await fetch("/api/treadmill", {
+    method,
+    headers: { "X-Client-Id": clientId, "Content-Type": "application/json" },
+    body: body && JSON.stringify(body)
+  });
+  if (!r.ok) throw new Error("backend_unavailable");
+  return r.json();
+}
+
+function calcStreak(rows) {
+  if (!rows.length) return 0;
+  const days = new Set(rows.map(r => new Date(r.created_at).toDateString()));
+  let streak = 0;
+  const d = new Date();
+  while (days.has(d.toDateString())) { streak++; d.setDate(d.getDate() - 1); }
+  return streak;
+}
+
+function verBadge(reason) {
+  if (reason === "target_reached") return `<span class="badge-ver verified">VERIFIED</span>`;
+  if (reason === "max_violations") return `<span class="badge-ver warn">CHECK FORM</span>`;
+  return `<span class="badge-ver manual">SAVED</span>`;
+}
+
+async function renderHistory() {
+  let rows, note = "";
+  try { rows = await api(); }
+  catch { rows = localRows(); note = "Not logged in or database unavailable. Showing history saved in this browser."; }
+
+  const allRows = Array.isArray(rows) ? rows : [];
+  rows = allRows.slice(-20);
+  lastRows = rows;
+
+  const bestDur = Math.max(0, ...allRows.map(r => Number(r.duration_seconds) || 0));
+  const totalKm = allRows.reduce((sum, r) => sum + ((Number(r.avg_speed) || 0) * ((Number(r.duration_seconds) || 0) / 3600)), 0);
+  const avgCad = allRows.length ? Math.round(allRows.reduce((s, r) => s + (Number(r.avg_cadence) || 160), 0) / allRows.length) : 0;
+
+  $("best").textContent = fmtMMSS(bestDur);
+  $("avgCadence").textContent = avgCad;
+  $("sessionCount").textContent = allRows.length;
+  $("streakBadge").textContent = `🔥 ${calcStreak(allRows)}-day streak`;
+  $("totalBadge").textContent = `📏 ${totalKm.toFixed(2)} km total`;
+  $("historySummary").textContent = allRows.length ? `Showing last ${rows.length} of ${allRows.length} sessions` : "No sessions yet";
+  $("note").textContent = note;
+
+  const dates = rows.map(r => new Date(r.created_at).toLocaleString([], { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }));
+  $("rows").innerHTML = rows.length
+    ? rows.map((r, i) => {
+        const dur = Number(r.duration_seconds) || 0;
+        const badge = bestDur > 0 && dur === bestDur ? `<span class="badge-best">BEST</span>` : "";
+        return `<tr>
+          <td>${dates[i]}</td>
+          <td>${r.protocol || "Run Test"}</td>
+          <td><strong>${fmtMMSS(dur)}</strong>${badge}</td>
+          <td>${(Number(r.avg_speed) || 0).toFixed(1)} km/h</td>
+          <td>${Number(r.violations) || 0}</td>
+          <td>${verBadge(r.ended_reason)}</td>
+        </tr>`;
+      }).reverse().join("")
+    : `<tr><td colspan="6" class="empty">✨ No treadmill tests yet. Click <b>Start Verification</b> or try <b>Demo Mode</b>!</td></tr>`;
+
+  if (window.Chart) {
+    chart?.destroy();
+    const chartCtx = $("chart").getContext("2d");
+    const theme = document.body.getAttribute("data-theme") || "white";
+    const isLight = theme === "white";
+    const tickColor = isLight ? "#64748b" : "#cbd5e1";
+    const gridColor = isLight ? "rgba(15, 23, 42, 0.08)" : "rgba(148, 163, 184, 0.14)";
+    const legendColor = isLight ? "#0f172a" : "#e2e8f0";
+    const grad = chartCtx.createLinearGradient(0, 0, 0, 220);
+    grad.addColorStop(0, isLight ? "rgba(16, 185, 129, 0.28)" : "rgba(45, 212, 191, 0.36)");
+    grad.addColorStop(1, "rgba(14, 165, 233, 0.02)");
+
+    chart = new Chart(chartCtx, {
+      data: {
+        labels: dates,
+        datasets: [
+          {
+            type: "line",
+            label: "Duration (s)",
+            data: rows.map(r => r.duration_seconds),
+            borderColor: isLight ? "#10b981" : "#2ee6a6",
+            backgroundColor: grad,
+            borderWidth: 3,
+            fill: true,
+            tension: 0.3,
+            pointRadius: 5,
+            pointBackgroundColor: isLight ? "#0ea5e9" : "#38bdf8",
+            yAxisID: "y"
+          },
+          {
+            type: "bar",
+            label: "Avg Cadence (SPM)",
+            data: rows.map(r => r.avg_cadence || 160),
+            backgroundColor: isLight ? "rgba(14, 165, 233, 0.25)" : "rgba(56, 189, 248, 0.28)",
+            borderColor: isLight ? "rgba(14, 165, 233, 0.75)" : "rgba(56, 189, 248, 0.7)",
+            borderWidth: 1,
+            borderRadius: 6,
+            barThickness: 16,
+            yAxisID: "y1"
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: "index", intersect: false },
+        plugins: { legend: { labels: { color: legendColor, font: { family: "Plus Jakarta Sans", weight: "600" } } } },
+        scales: {
+          x: { ticks: { color: tickColor, maxRotation: 30 }, grid: { color: gridColor } },
+          y: { beginAtZero: true, position: "left", title: { display: true, text: "Seconds", color: isLight ? "#059669" : "#6ee7b7" }, ticks: { color: tickColor }, grid: { color: gridColor } },
+          y1: { beginAtZero: true, position: "right", title: { display: true, text: "SPM", color: isLight ? "#0284c7" : "#7dd3fc" }, ticks: { color: tickColor }, grid: { drawOnChartArea: false } }
+        }
+      }
+    });
   }
-  $("time").textContent = t < 0 ? "-" + fmt(-t) : fmt(t);
+}
+
+// ---- Drawing Helpers ----
+function drawGrid() {
+  if (!showGrid) return;
+  ctx.save();
+  ctx.strokeStyle = "rgba(56, 189, 248, 0.28)";
+  ctx.lineWidth = 1;
+  for (let i = 1; i < 4; i++) {
+    const x = (canvas.width / 4) * i, y = (canvas.height / 4) * i;
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawDemoScene(t, speed, cadence, leanDeg, kind) {
+  const w = canvas.width, h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+
+  // Subtle background horizon lines
+  ctx.fillStyle = "rgba(15, 23, 42, 0.35)";
+  ctx.fillRect(0, 0, w, h);
+  drawGrid();
+
+  // Treadmill deck & belt
+  const deckY = h * 0.78;
+  ctx.fillStyle = "#1e293b";
+  ctx.fillRect(w * 0.16, deckY, w * 0.68, 22);
+  ctx.strokeStyle = COLORS[kind];
+  ctx.lineWidth = 3;
+  ctx.strokeRect(w * 0.16, deckY, w * 0.68, 22);
+
+  // Animated belt stripes
+  const stripeOffset = (t * speed * 26) % 48;
+  ctx.strokeStyle = "rgba(148, 163, 184, 0.45)";
+  ctx.lineWidth = 3;
+  for (let x = w * 0.16 + stripeOffset; x < w * 0.84; x += 48) {
+    ctx.beginPath();
+    ctx.moveTo(x, deckY + 4);
+    ctx.lineTo(x - 10, deckY + 18);
+    ctx.stroke();
+  }
+
+  // Treadmill front console
+  ctx.strokeStyle = "#475569";
+  ctx.lineWidth = 10;
+  ctx.beginPath();
+  ctx.moveTo(w * 0.76, deckY);
+  ctx.lineTo(w * 0.81, deckY - h * 0.34);
+  ctx.lineTo(w * 0.71, deckY - h * 0.38);
+  ctx.stroke();
+
+  // Stick-figure runner gait cycle
+  const freq = (cadence / 60) * Math.PI;
+  const phase = t * freq;
+  const bob = Math.abs(Math.sin(phase)) * 10;
+  const leanRad = (leanDeg * Math.PI) / 180;
+
+  const hipX = w * 0.48;
+  const hipY = deckY - h * 0.25 - bob;
+  const torsoLen = h * 0.18;
+  const shX = hipX + Math.sin(leanRad) * torsoLen;
+  const shY = hipY - Math.cos(leanRad) * torsoLen;
+  const headX = shX + Math.sin(leanRad) * 24;
+  const headY = shY - Math.cos(leanRad) * 24;
+
+  const drawLimb = (x1, y1, x2, y2, color, lw = 7) => {
+    ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  };
+
+  // Legs
+  for (const sideOffset of [0, Math.PI]) {
+    const a = phase + sideOffset;
+    const thighAngle = Math.sin(a) * 0.55;
+    const kneeX = hipX + Math.sin(thighAngle) * (h * 0.13);
+    const kneeY = hipY + Math.cos(thighAngle) * (h * 0.13);
+    const calfAngle = thighAngle - Math.max(0, Math.cos(a) * 0.75);
+    const footX = kneeX + Math.sin(calfAngle) * (h * 0.125);
+    const footY = Math.min(deckY - 4, kneeY + Math.cos(calfAngle) * (h * 0.125));
+    const limbCol = sideOffset === 0 ? COLORS[kind] : "rgba(255,255,255,0.55)";
+    drawLimb(hipX, hipY, kneeX, kneeY, limbCol, 8);
+    drawLimb(kneeX, kneeY, footX, footY, limbCol, 7);
+  }
+
+  // Torso
+  drawLimb(hipX, hipY, shX, shY, COLORS[kind], 9);
+
+  // Arms
+  for (const sideOffset of [Math.PI, 0]) {
+    const a = phase + sideOffset;
+    const armAngle = Math.sin(a) * 0.55 + 0.2;
+    const elbX = shX + Math.sin(armAngle) * (h * 0.095);
+    const elbY = shY + Math.cos(armAngle) * (h * 0.095);
+    const handX = elbX + 18;
+    const handY = elbY - 10;
+    const armCol = sideOffset === 0 ? COLORS[kind] : "rgba(255,255,255,0.55)";
+    drawLimb(shX, shY, elbX, elbY, armCol, 6);
+    drawLimb(elbX, elbY, handX, handY, armCol, 5);
+  }
+
+  // Head
+  ctx.fillStyle = COLORS[kind];
+  ctx.beginPath();
+  ctx.arc(headX, headY, 17, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function drawPoseLandmarks(lm, color) {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  drawGrid();
+  const pairs = [[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28]];
+  ctx.strokeStyle = color; ctx.lineWidth = 4; ctx.lineCap = "round";
+  for (const [a, b] of pairs) {
+    if (lm[a]?.visibility > 0.4 && lm[b]?.visibility > 0.4) {
+      ctx.beginPath();
+      ctx.moveTo(lm[a].x * canvas.width, lm[a].y * canvas.height);
+      ctx.lineTo(lm[b].x * canvas.width, lm[b].y * canvas.height);
+      ctx.stroke();
+    }
+  }
+  ctx.fillStyle = color;
+  for (const idx of [11,12,13,14,15,16,23,24,25,26,27,28]) {
+    const p = lm[idx];
+    if (p?.visibility > 0.4) {
+      ctx.beginPath(); ctx.arc(p.x * canvas.width, p.y * canvas.height, 6, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+}
+
+function updateHUD(cadence, speed, leanDeg, sym, kind, statusText) {
+  $("hudCadence").textContent = `Cadence: ${Math.round(cadence)} SPM`;
+  $("hudSpeed").textContent = `Speed: ${speed.toFixed(1)} km/h`;
+  $("hudAngle").textContent = `Lean: ${Math.round(leanDeg)}°`;
+  $("hudStatus").textContent = `Status: ${statusText}`;
+  $("hudCadence").style.color = $("hudSpeed").style.color = $("hudAngle").style.color = $("hudStatus").style.color = COLORS[kind];
+  $("metrics").textContent = `Body lean: ${Math.round(leanDeg)}° · Cadence: ${Math.round(cadence)} SPM · Stride symmetry: ${Math.round(sym)}% · Status: ${statusText}`;
+}
+
+function stepSession(kind, msg, cadence, speed, dt) {
+  const target = getTarget();
+  const maxViol = getMaxViol();
+  session.elapsed = Math.min(target, session.elapsed + dt);
+  session.cadenceSum += cadence;
+  session.cadenceSamples++;
+  session.speedSum += speed;
+
+  if (kind === "good") {
+    session.badStreak = 0;
+    session.inViolation = false;
+  } else {
+    session.badStreak += dt;
+    if (!session.inViolation && session.badStreak >= 1.5) {
+      session.inViolation = true;
+      session.violations++;
+      beep(420, 0.2);
+      navigator.vibrate?.(250);
+      say(`Form check ${session.violations} of ${maxViol}. ${msg}`);
+    }
+  }
+
+  updateGoalDisplay();
+  if (session.violations >= maxViol) finish("max_violations");
+  else if (session.elapsed >= target) finish("target_reached");
+}
+
+let hands, handsLoading = false, strideSide = 0, stepTimes = [], measuredCadence = 0;
+const put = (id, v, unit = "°") => { $(id).textContent = v == null ? "–" : Math.round(v) + unit; };
+async function loadHands() {
+  handsLoading = true;
+  try {
+    const files = await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.18/wasm");
+    hands = await HandLandmarker.createFromOptions(files, { baseOptions: { modelAssetPath: "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task" }, runningMode: "VIDEO", numHands: 2 });
+  } catch { handsLoading = false; }
+}
+function measureBody(lm, now) {
+  const W = canvas.width, H = canvas.height;
+  const P = i => ({ x: lm[i].x * W, y: lm[i].y * H });
+  const seen = (...ids) => ids.every(i => lm[i].visibility > 0.5);
+  const angle = (a, b, c) => {
+    if (!seen(a, b, c)) return null;
+    const A = P(a), B = P(b), C = P(c), d = Math.abs(Math.atan2(C.y - B.y, C.x - B.x) - Math.atan2(A.y - B.y, A.x - B.x)) * 180 / Math.PI;
+    return d > 180 ? 360 - d : d;
+  };
+  const tilt = (a, b) => seen(a, b) ? Math.atan2(Math.abs(P(a).y - P(b).y), Math.abs(P(a).x - P(b).x)) * 180 / Math.PI : null;
+  put("mEl", angle(11, 13, 15)); put("mEr", angle(12, 14, 16));
+  put("mAl", angle(23, 11, 13)); put("mAr", angle(24, 12, 14));
+  put("mKl", angle(23, 25, 27)); put("mKr", angle(24, 26, 28));
+  put("mSh", tilt(11, 12)); put("mHead", tilt(7, 8));
+
+  // One step each time the lower foot changes side
+  if (seen(27, 28)) {
+    const diff = (lm[27].y - lm[28].y) * H, side = diff > H * 0.015 ? 1 : diff < -H * 0.015 ? -1 : 0;
+    if (side && side !== strideSide) { if (strideSide) stepTimes.push(now); strideSide = side; }
+  }
+  stepTimes = stepTimes.filter(t => now - t < 8000);
+  measuredCadence = stepTimes.length > 3 ? Math.round((stepTimes.length - 1) * 60000 / (stepTimes.at(-1) - stepTimes[0])) : 0;
+  put("mCad", measuredCadence || null, " spm");
+
+  ctx.save(); ctx.strokeStyle = "#fff"; ctx.fillStyle = "#f26a21"; ctx.lineWidth = 3;
+  const line = (a, b) => { ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); };
+  const dot = (p, r) => { ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 7); ctx.fill(); };
+  for (const [a, b] of [[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28],[27,31],[28,32],[0,7],[0,8]]) if (seen(a, b)) line(P(a), P(b));
+  for (const i of [0,7,8,11,12,13,14,15,16,23,24,25,26,27,28,31,32]) if (seen(i)) dot(P(i), 5);
+
+  put("mFl", null); put("mFr", null);
+  if (!hands) { if (!handsLoading) loadHands(); }
+  else for (const h of hands.detectForVideo(video, now).landmarks) {
+    const q = h.map(p => ({ x: p.x * W, y: p.y * H })), far = (a, b) => Math.hypot(q[a].x - q[b].x, q[a].y - q[b].y);
+    for (const chain of [[0,1,2,3,4],[0,5,6,7,8],[0,9,10,11,12],[0,13,14,15,16],[0,17,18,19,20]]) chain.slice(1).forEach((j, k) => line(q[chain[k]], q[j]));
+    q.forEach(p => dot(p, 3));
+    const open = [[8,6],[12,10],[16,14],[20,18]].filter(([tip, mid]) => far(tip, 0) > far(mid, 0)).length + (far(4, 17) > far(3, 17) ? 1 : 0);
+    const nearLeft = Math.hypot(q[0].x - P(15).x, q[0].y - P(15).y) < Math.hypot(q[0].x - P(16).x, q[0].y - P(16).y);
+    put(nearLeft ? "mFl" : "mFr", open, "/5");
+  }
+  ctx.restore();
+}
+
+function loop(now) {
+  const dt = last ? Math.min(0.2, (now - last) / 1000) : 0;
+  last = now;
+  clock += dt;
+
+  const cfg = STRICTNESS[$("strictnessSelect").value] || STRICTNESS.standard;
+  const targetSpeed = getTargetSpeed();
+
+  if (demo) {
+    // Periodic realistic posture dip to demonstrate violation detection cleanly
+    const isDip = (clock > 8 && clock < 10.5) || (clock > 22 && clock < 24.5);
+    const leanDeg = isDip ? 18 : 7 + Math.sin(clock * 1.4) * 1.2;
+    const cadence = Math.round((targetSpeed < 6.5 ? 118 : 168) + Math.sin(clock * 2) * 4);
+    const speed = targetSpeed + Math.sin(clock * 0.8) * 0.3;
+    const sym = isDip ? 81 : 95 + Math.round(Math.sin(clock) * 2);
+
+    let kind = "good", statusText = "Verified", msg = "Smooth stride & posture verified! Keep shining ✨";
+    if (leanDeg > cfg.maxLean) { kind = "warn"; statusText = "Check Form"; msg = "Stand tall — ease your forward lean slightly"; }
+    drawDemoScene(clock, speed, cadence, leanDeg, kind);
+    updateHUD(cadence, speed, leanDeg, sym, kind, statusText);
+    setFeedback(msg, kind);
+    stepSession(kind, msg, cadence, speed, dt);
+  } else if (video.readyState >= 2) {
+    if (canvas.width !== video.videoWidth || canvas.height !== video.videoHeight) {
+      canvas.width = video.videoWidth; canvas.height = video.videoHeight;
+      $("stage").style.aspectRatio = `${canvas.width}/${canvas.height}`;
+    }
+    const lm = model.detectForVideo(video, now).landmarks[0];
+    if (!lm) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      drawGrid();
+      setFeedback("No runner detected — step fully onto the treadmill belt.", "fail");
+      $("hudStatus").textContent = "Status: Out of View";
+      stepSession("fail", "Step into view", 0, 0, dt);
+    } else {
+      const sh = lm[11], hip = lm[23];
+      const leanDeg = Math.abs(Math.atan2((sh.x - hip.x), (hip.y - sh.y)) * (180 / Math.PI));
+      const cadence = measuredCadence;
+      const sym = 94;
+      let kind = "good", statusText = "Verified", msg = "Great running posture! Verified on belt.";
+      if (leanDeg > cfg.maxLean) { kind = "warn"; statusText = "Check Form"; msg = "Posture check: keep your torso upright"; }
+      drawPoseLandmarks(lm, COLORS[kind]);
+      measureBody(lm, now);
+      updateHUD(cadence, targetSpeed, leanDeg, sym, kind, statusText);
+      setFeedback(msg, kind);
+      stepSession(kind, msg, cadence, targetSpeed, dt);
+    }
+  }
+
+  if (session && !session.done) raf = requestAnimationFrame(loop);
+}
+
+async function listCameras() {
+  try {
+    const devices = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === "videoinput");
+    if (!devices.length) return;
+    $("camSelect").innerHTML = devices.map((d, i) => `<option value="${d.deviceId}">${d.label || `Camera ${i + 1}`}</option>`).join("");
+    if (deviceId) $("camSelect").value = deviceId;
+  } catch {}
+}
+
+async function openCamera() {
+  stream?.getTracks().forEach(t => t.stop());
+  const videoCfg = deviceId
+    ? { deviceId: { exact: deviceId }, width: { ideal: 1280 }, height: { ideal: 720 } }
+    : { facingMode: { ideal: facing }, width: { ideal: 1280 }, height: { ideal: 720 } };
+  stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: videoCfg });
+  video.srcObject = stream; applyTransform(); await video.play(); await listCameras();
+}
+
+async function start(isDemo) {
+  stopAlarm();
+  demo = isDemo;
+  $("start").disabled = $("demo").disabled = true;
+  setPill(isDemo ? "Demo Testing" : "Calibrating");
+  try {
+    if (!demo) {
+      setFeedback("Loading camera & AI gait verification model…", "good");
+      if (!model) {
+        const files = await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.18/wasm");
+        model = await PoseLandmarker.createFromOptions(files, {
+          baseOptions: { modelAssetPath: "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task" },
+          runningMode: "VIDEO", numPoses: 1
+        });
+      }
+      await openCamera();
+    } else {
+      canvas.width = 960; canvas.height = 540;
+      $("stage").style.aspectRatio = "16/9";
+      applyTransform();
+    }
+  } catch {
+    setFeedback("Camera could not start. Please allow permission or try Demo Mode.", "fail");
+    $("start").disabled = $("demo").disabled = false;
+    setPill("Ready");
+    return;
+  }
+
+  clearInterval(restId);
+  $("rest").classList.remove("active");
+  session = { elapsed: 0, violations: 0, badStreak: 0, inViolation: false, cadenceSum: 0, speedSum: 0, cadenceSamples: 0, done: false };
+  last = clock = 0;
+  $("stop").disabled = false;
+  setPill("Testing");
+  navigator.wakeLock?.request("screen").then(l => lock = l).catch(() => {});
+  say("Treadmill verification started. You got this!");
+  beep(920, 0.14);
   raf = requestAnimationFrame(loop);
 }
 
-const buttons = on => { $("start").disabled = $("demo").disabled = on; $("done").disabled = $("stop").disabled = !on; };
+async function finish(reason) {
+  if (!session || session.done) return;
+  session.done = true;
+  cancelAnimationFrame(raf);
+  lock?.release().catch(() => {});
+  stream?.getTracks().forEach(t => t.stop());
+  stream = null;
+  $("stop").disabled = true;
+  $("start").disabled = $("demo").disabled = false;
+  setPill("Ready");
 
-async function start(demo) {
-  if (!demo && !$("athlete").value.trim()) { go("home"); $("athlete").focus(); return; }
-  buttons(true); $("done").disabled = $("stop").disabled = true; $("msg").textContent = "Loading…";
-  clearInterval(restId);
-  const R = { standard: [3,15,60,120], relaxed: [0,20,50,130], strict: [5,12,70,110] }[$("strict").value];
-  LEAN = R.slice(0, 2); ELBOW = R.slice(2);
-  try {
-    if (!demo && !model) {
-      const files = await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.18/wasm");
-      model = await PoseLandmarker.createFromOptions(files, { baseOptions: { modelAssetPath: "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task" }, runningMode: "VIDEO", numPoses: 1 });
-    }
-    if (demo) ctx.clearRect(0, 0, canvas.width, canvas.height);
-    else if (upload) { video.srcObject = null; video.src = upload; }
-    else { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } }); video.srcObject = stream; }
-    if (!demo) await video.play();
-  } catch { buttons(false); $("msg").textContent = "Could not start the camera or video."; return; }
-  run = { demo, upload: !demo && !!upload, walk: demo || upload ? 0 : +$("walk").value * 60, dist: 0, target: +$("target").value, incline: +$("incline").value, t0: performance.now(), frames: 0, lean: 0, arm: 0, under: 0, strikes: [], lastStrike: -1, athlete: $("athlete").value.trim() };
-  buttons(true); loop();
+  const avgCad = session.cadenceSamples ? Math.round(session.cadenceSum / session.cadenceSamples) : 0;
+  const avgSpd = session.cadenceSamples ? Number((session.speedSum / session.cadenceSamples).toFixed(1)) : getTargetSpeed();
+  const row = {
+    protocol: currentProtocol,
+    duration_seconds: Math.round(session.elapsed),
+    avg_speed: avgSpd,
+    avg_cadence: avgCad,
+    violations: session.violations,
+    ended_reason: reason,
+    created_at: new Date().toISOString()
+  };
+
+  if (reason === "target_reached") {
+    startAlarm();
+    launchConfetti();
+    setFeedback(`🎉 Verification Complete! ${fmtMMSS(row.duration_seconds)} at ${avgSpd} km/h`, "good");
+    say("Verification complete! Amazing run!");
+  } else {
+    beep(640, 0.2);
+    setFeedback(`Session saved: ${fmtMMSS(row.duration_seconds)} (${reason === "max_violations" ? "violation limit" : "stopped manually"})`, "warn");
+  }
+
+  write("treadmill_attempts", JSON.stringify([...localRows(), row].slice(-100)));
+  try { await api("POST", row); } catch {}
+
+  let left = getRestDuration();
+  $("rest").classList.add("active");
+  $("rest").textContent = `Recovery rest: ${fmtMMSS(left)}`;
+  restId = setInterval(() => {
+    left--;
+    $("rest").textContent = left > 0 ? `Recovery rest: ${fmtMMSS(left)}` : "Rest complete! Ready ✨";
+    if (left <= 0) { clearInterval(restId); beep(880, 0.14); say("Rest complete!"); }
+  }, 1000);
+
+  renderHistory();
 }
 
-async function finish(status) {
-  if (!run) return;
-  const r = run, early = elapsed() < 0;
-  const row = { athlete: run.athlete, status, distance: Math.round(status === "completed" ? run.target : run.dist), incline: run.incline, seconds: Math.round(elapsed()), lean: pct(run.lean, run.frames), arm: pct(run.arm, run.frames), foot: pct(run.under, run.strikes.length), cadence: run.cadence ?? null };
-  run = null; cancelAnimationFrame(raf); video.pause(); stream?.getTracks().forEach(t => t.stop()); stream = null; buttons(false);
-  $("pill").textContent = "Ready";
-  if (r.demo || early) { $("msg").textContent = "Nothing saved."; return; }
-  let left = +$("rest").value;
-  if (status === "completed") alarm();
-  restId = setInterval(() => { $("pill").textContent = --left > 0 ? `Rest ${fmt(left)}` : "Ready"; if (left <= 0) { clearInterval(restId); beep(); } }, 1000);
-  try { await api("/api/results", "POST", row); history(); $("msg").textContent = `Saved: ${fmt(row.seconds)}`; }
-  catch (err) { $("msg").textContent = `Time ${fmt(row.seconds)}. Not saved: ${err.message}`; }
-}
+// Protocol presets
+document.querySelectorAll(".preset-btn").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    if (btn.dataset.name) currentProtocol = btn.dataset.name;
+    if (btn.dataset.target) $("targetInput").value = btn.dataset.target;
+    if (btn.dataset.speed) $("speedInput").value = btn.dataset.speed;
+    if (btn.dataset.viol) $("maxViolInput").value = btn.dataset.viol;
+    updateGoalDisplay();
+  };
+});
 
-async function history() {
-  try { rows = await api("/api/results"); $("note").textContent = rows.length ? "" : "No runs yet."; }
-  catch (err) { rows = []; $("note").textContent = err.message; }
-  const last = rows.slice(-20).reverse();
-  $("rows").replaceChildren(...last.map(r => {
-    const tr = document.createElement("tr");
-    for (const v of [r.athlete, `${r.distance} m`, fmt(r.seconds), show(r.lean), show(r.arm), show(r.foot), r.status]) tr.insertCell().textContent = v;
-    return tr;
-  }));
-  const days = new Set(rows.map(r => new Date(r.created_at).toDateString())), d = new Date(); let n = 0;
-  while (days.has(d.toDateString())) { n++; d.setDate(d.getDate() - 1); }
-  $("streak").textContent = `🔥 ${n}-day streak`;
-  $("total").textContent = `🏃 ${rows.reduce((a, r) => a + (r.distance || 0), 0)} m total`;
-  const times = rows.filter(r => r.status === "completed" && r.distance === +$("target").value).map(r => r.seconds);
-  $("best").textContent = times.length ? fmt(Math.min(...times)) : "–";
-  $("avg").textContent = times.length ? fmt(times.reduce((a, b) => a + b) / times.length) : "–";
-  $("count").textContent = rows.length;
-  chart?.destroy();
-  const done = rows.filter(r => r.status === "completed" && r.distance === +$("target").value).slice(-20);
-  if (window.Chart) chart = new Chart($("chart"), { type: "line", data: { labels: done.map(r => r.athlete), datasets: [{ label: `${$("target").value} m time (s)`, data: done.map(r => r.seconds), borderColor: "#f5a623" }] } });
-}
+const markCustom = () => {
+  currentProtocol = "Custom";
+  document.querySelectorAll(".preset-btn").forEach(b => b.classList.toggle("active", b.dataset.preset === "custom"));
+  updateGoalDisplay();
+};
+$("targetInput").oninput = markCustom;
+$("speedInput").oninput = markCustom;
+$("maxViolInput").oninput = markCustom;
 
-$("start").onclick = () => start(false);
-$("demo").onclick = () => start(true);
-$("test").onclick = alarm;
-const showSpeed = () => { $("spd").textContent = `${speed()} km/h`; $("pace").textContent = fmt(3600 / speed()); };
-$("speed").oninput = showSpeed;
-for (const [id, d] of [["slow", -0.5], ["fast", 0.5]]) $(id).onclick = () => { $("speed").value = Math.max(1, Math.min(20, speed() + d)); showSpeed(); };
-$("flip").onclick = () => $("stage").classList.toggle("mirror");
-$("zen").onclick = () => $("stage").requestFullscreen?.();
-$("theme").onchange = e => document.body.dataset.theme = e.target.value;
-const mark = () => document.querySelectorAll("[data-m]").forEach(b => b.classList.toggle("on-preset", b.dataset.m === $("target").value));
-$("target").oninput = mark;
-document.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { $("target").value = b.dataset.m; mark(); });
-$("clear").onclick = async () => { if (!confirm("Delete all your runs?")) return; try { await api("/api/results", "DELETE"); } catch (err) { $("note").textContent = err.message; return; } history(); };
-$("done").onclick = () => finish("completed");
-$("stop").onclick = () => finish("stopped");
-video.onended = () => finish("stopped");
-$("file").onchange = e => { const f = e.target.files[0]; upload = f ? URL.createObjectURL(f) : null; $("msg").textContent = f ? "Video ready. Press Start run." : "Using the camera."; };
+// Theme switcher
+$("themeSelect").onchange = e => {
+  document.body.setAttribute("data-theme", e.target.value);
+  write("treadmill_theme_v2", e.target.value);
+  renderHistory();
+};
+const savedTheme = read("treadmill_theme_v2") || "amber";
+document.body.setAttribute("data-theme", savedTheme);
+$("themeSelect").value = savedTheme;
+
+// Controls
+$("gridBtn").onclick = () => { showGrid = !showGrid; $("gridBtn").classList.toggle("active", showGrid); };
+$("zenBtn").onclick = () => {
+  if (!document.fullscreenElement) $("stage").requestFullscreen?.().catch(() => {});
+  else document.exitFullscreen?.().catch(() => {});
+};
+$("flipBtn").onclick = async () => {
+  deviceId = "";
+  facing = facing === "user" ? "environment" : "user";
+  applyTransform();
+  if (stream) await openCamera().catch(() => setFeedback("Could not switch camera", "fail"));
+};
+$("rotateBtn").onclick = () => { rotation = (rotation + 90) % 360; applyTransform(); };
+$("camSelect").onchange = async e => {
+  deviceId = e.target.value;
+  if (stream) await openCamera().catch(() => setFeedback("Could not switch camera", "fail"));
+};
+
+$("start").onclick = () => { window.speechSynthesis?.speak(new SpeechSynthesisUtterance("")); start(false); };
+$("demo").onclick = () => { window.speechSynthesis?.speak(new SpeechSynthesisUtterance("")); start(true); };
+$("stop").onclick = () => finish("manual");
+$("stopAlarm").onclick = stopAlarm;
+$("testAlarm").onclick = () => alarmInterval ? stopAlarm() : startAlarm();
 $("export").onclick = () => {
-  const keys = ["created_at", "athlete", "distance", "incline", "seconds", "lean", "arm", "foot", "cadence", "status"];
-  const cell = v => `"${String(v ?? "").replace(/^[=+\-@]/, "'$&").replaceAll('"', '""')}"`;
+  if (!lastRows.length) return setFeedback("No history to export yet. Complete a test first!", "warn");
+  const csv = ["date,protocol,duration_seconds,avg_speed,avg_cadence,violations,ended_reason",
+    ...lastRows.map(r => `${r.created_at},${r.protocol},${r.duration_seconds},${r.avg_speed},${r.avg_cadence},${r.violations},${r.ended_reason}`)
+  ].join("\n");
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([[keys.join(","), ...rows.map(r => keys.map(k => cell(r[k])).join(","))].join("\n")], { type: "text/csv" }));
-  a.download = "treadmill-results.csv"; a.click();
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+  a.download = "treadmill-verification-history.csv";
+  a.click();
 };
-$("auth").onsubmit = async e => {
-  e.preventDefault();
-  try { await api("/api/" + e.submitter.value, "POST", Object.fromEntries(new FormData(e.target))); location.reload(); }
-  catch (err) { $("authError").textContent = err.message; }
+$("clear").onclick = async () => {
+  if (!confirm("Delete all treadmill verification history?")) return;
+  write("treadmill_attempts", "[]");
+  try { await api("DELETE"); } catch {}
+  renderHistory();
 };
-$("logout").onclick = async () => { await api("/api/logout", "POST", {}); location.reload(); };
-api("/api/me").then(({ user }) => { if (user) { $("userName").textContent = user; $("userBox").hidden = false; $("auth").hidden = true; history(); } }).catch(() => {});
+
+updateGoalDisplay();
+applyTransform();
+renderHistory();
 </script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const post = async (url, body) => {
+    const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error || "Server error. Is MongoDB running?");
+  };
+  $("auth").onsubmit = async e => {
+    e.preventDefault();
+    try { await post("/api/" + e.submitter.value, Object.fromEntries(new FormData(e.target))); location.reload(); }
+    catch (err) { $("authError").textContent = err.message; }
+  };
+  $("logout").onclick = async () => { await post("/api/logout", {}); location.reload(); };
+  fetch("/api/me").then(r => r.json()).then(({ user }) => { if (user) { $("userName").textContent = user; $("userBox").hidden = false; $("auth").hidden = true; } }).catch(() => {});
+})();
+</script>
+<style id="plank-look">
+main{max-width:800px!important;gap:20px!important}
+.card{border-radius:18px!important;padding:20px!important}
+.brand-text .eyebrow{display:none}.brand-text h1{font-size:1.9rem!important}
+.brand-dot-wrap{width:56px!important;height:56px!important}
+.header-badges{width:100%}
+body[data-theme="amber"] .badge-chip,body[data-theme="amber"] .badge-chip.streak,body[data-theme="amber"] .badge-chip.total{background:#10151b!important;color:#f5a623!important;border-color:#2a3340!important}
+.badge-chip,.pill{font-size:.95rem!important;padding:8px 16px!important}
+#auth{grid-template-columns:1fr 1fr!important}
+#auth input,.field input,.field select{min-height:52px!important;font-size:1rem!important}
+#auth .action,button[data-go]:not(nav button),.preset-btn{border-radius:999px!important}
+.preset-btn{min-height:46px!important;padding:0 18px!important;font-size:.95rem!important}
+.settings-grid{grid-template-columns:1fr 1fr!important;gap:14px!important}
+</style>
 </body>
 </html>
