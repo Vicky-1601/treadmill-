@@ -90,5 +90,27 @@ def clear_results():
     db().results.delete_many({"user": session["user"]})
     return jsonify(ok=True)
 
+PROTOCOLS = ("Walk Test", "Standard Run", "VO2 Verification", "HIIT Check", "Custom")
+
+@app.route("/api/treadmill", methods=["GET", "POST", "DELETE"])
+@login_required
+def treadmill():
+    mine = {"user": session["user"]}
+    if request.method == "DELETE":
+        db().attempts.delete_many(mine)
+        return jsonify(ok=True)
+    if request.method == "POST":
+        d = request.get_json(silent=True) or {}
+        limits = {"duration_seconds": 3600, "avg_speed": 30, "avg_cadence": 300, "violations": 10000}
+        protocol, reason = d.get("protocol"), str(d.get("ended_reason", ""))
+        if protocol not in PROTOCOLS or not reason.replace("_", "").isalpha() or len(reason) > 30 or not all(
+                isinstance(d.get(k), (int, float)) and 0 <= d[k] <= top for k, top in limits.items()):
+            return jsonify(error="Invalid result."), 400
+        db().attempts.insert_one({**mine, "protocol": protocol, "ended_reason": reason,
+                                  "created_at": datetime.now(timezone.utc), **{k: d[k] for k in limits}})
+        return jsonify(ok=True)
+    rows = db().attempts.find(mine, {"_id": 0, "user": 0}).sort("created_at", 1)
+    return jsonify([{**r, "created_at": r["created_at"].isoformat()} for r in rows])
+
 if __name__ == "__main__":
     app.run(debug=os.getenv("FLASK_DEBUG") == "1")
